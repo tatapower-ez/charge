@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Page Not Found</title>
+    <link rel="canonical" href="https://www.tatapower.com/error-pages/404">
+    <meta property="og:title" content="Page Not Found">
+    <meta property="og:url" content="https://www.tatapower.com/error-pages/404">
+    <meta property="og:image" content="https://www.tatapower.com/content/dam/tatapoweraemsitesprogram/tatapower/logos/TP%20Logo.svg?width=1200&#x26;format=pjpg&#x26;optimize=medium">
+    <meta property="og:image:secure_url" content="https://www.tatapower.com/error-pages/media_1b4551efacc274bb636657bd17e249c37b3f9cb3d.svg?width=1200&#x26;format=pjpg&#x26;optimize=medium">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Page Not Found">
+    <meta name="twitter:image" content="https://www.tatapower.com/content/dam/tatapoweraemsitesprogram/tatapower/logos/TP%20Logo.svg?width=1200&#x26;format=pjpg&#x26;optimize=medium">
+    <meta name="header" content="/nav">
+    <meta name="footer" content="/footer">
+    <meta name="gtm" content="GTM-T6TGFX7T,GTM-5MG5LGDQ">
+    <meta name="launch-script" content="https://assets.adobedtm.com/5b5d40460afb/877d8a8372d3/launch-a9f98fa5af5c.min.js">
+    <meta property="og:site_name" content="Tata Power">
+    <meta name="twitter:site" content="@TataPower">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en-IN">
+    <meta name="isblogpage" content="false">
+    <meta name="published-time" content="2026-11-26T08:55:56.485Z">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="modified-time" content="2026-11-26T08:55:39.333Z">
+    <meta name="hideheaderfooter" content="false">
+    <meta name="disablebreadcrumb" content="true">
+    <meta name="content-page-ref" content="zXiYAyMU0C1iYWk0JMbAm-rsuFkFn98tyRhTzAogvVDt0qA7EYJigCfQuedxvN-OnmuWWl_PiDqTS8zA-qwgPQ">
+    <meta name="viewport" content="width=device-width, initial-scale=1"><!-- The page stays hidden until scripts.js has decorated it (body.appear) — this keeps
+         it hidden while styles.css loads without blocking rendering (see below). -->
+    <style>body:not(.appear) { display: none; }</style>
+    <meta name="google-site-verification" content="cDb0TEUAdY6Z-w45whAKkJ8nAKjhPOCrPsrjLxbuBGc"><!-- Preconnect to critical third-party origins to reduce DNS/TCP latency.-->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link rel="preconnect" href="https://s7d1.scene7.com">
+    <link rel="preconnect" href="https://s7ap1.scene7.com"><!-- Preload critical CSS — fetched in parallel with scripts, not sequentially -->
+    <link rel="preload" href="/styles/styles.css" as="style"><!-- Preload critical fonts used above the fold -->
+    <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtq.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="https://fonts.gstatic.com/s/syne/v24/8vIH7w4qzmVxm2BL9A.woff2" as="font" type="font/woff2" crossorigin=""><!-- Preload core ES modules so browser fetches them during HTML parsing -->
+    <link rel="modulepreload" href="/scripts/aem.js">
+    <link rel="modulepreload" href="/scripts/scripts.js"><!-- Static imports of scripts.js used in the eager phase: fetch in parallel, not after scripts.js -->
+    <link rel="modulepreload" href="/scripts/datalayer.js">
+    <link rel="modulepreload" href="/scripts/locale.js">
+    <script nonce="NjWhbUIMa1IWuI9rxppYJEW8" src="/scripts/aem.js" type="module"></script>
+    <script nonce="NjWhbUIMa1IWuI9rxppYJEW8" src="/scripts/scripts.js" type="module"></script><!-- editor-support only needed in AEM author environment — nonce required for CSP -->
+    <script nonce="NjWhbUIMa1IWuI9rxppYJEW8">
+  // styles.css is added by this script rather than a <link> tag, so it is not
+  // render-blocking (the preload above still fetches it early). Nothing is painted
+  // before body.appear anyway; scripts.js awaits window.stylesCssReady before adding
+  // it, so the page is never shown unstyled. On error it resolves too, so the page
+  // still appears.
+  window.stylesCssReady = new Promise((resolve) => {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = '/styles/styles.css';
+    css.onload = resolve;
+    css.onerror = resolve;
+    document.head.append(css);
+  });
+  // Solaroof nav (overlay header, set via the "nav"/"header" metadata): flag it now so
+  // styles.css reserves its final height (0 mobile / 90px desktop) from the first paint.
+  // Same test as blocks/header/header.js (isSolaroofPage).
+  const navMeta = document.querySelector('meta[name="nav"]') || document.querySelector('meta[name="header"]');
+  const navPath = navMeta?.content || '';
+  if (navPath.toLowerCase().includes('/solaroof-nav')) {
+    document.documentElement.classList.add('has-solaroof-nav');
+  }
+  // Adobe Target (at.js) gates the LCP section when the page has "target" metadata
+  // (see scripts.js): start fetching it now instead of after scripts.js has loaded.
+  if (document.querySelector('meta[name="target"]')?.content) {
+    const atjs = document.createElement('link');
+    atjs.rel = 'modulepreload';
+    atjs.href = '/scripts/at.js';
+    document.head.append(atjs);
+  }
+  if (window.location.hostname.startsWith('author-p')) {
+    const s = document.createElement('script');
+    s.src = '/scripts/editor-support.js';
+    s.type = 'module';
+    document.head.append(s);
+  }
+</script><!-- LCP image preload for the first section's hero (header-banner / hotspot-media drawer) -->
+    <script nonce="NjWhbUIMa1IWuI9rxppYJEW8">
+  // Edge Delivery serves every image with loading="lazy" and the page scripts run only
+  // after parsing, so the first section's hero was requested late (and Lighthouse's
+  // "LCP request discovery" failed). As soon as the first section has been parsed,
+  // preload its hero via <link rel="preload" fetchpriority="high">, with exactly the
+  // URL the block renders, so the block finds it already downloading:
+  //  - header-banner reuses the authored <picture> (mobile picture at <= 992px if authored)
+  //  - hero-slider renders its first slide as webply (see SLIDE_SOURCES in hero-slider.js)
+  //  - hotspot-media (drawer) always renders its poster at ?width=2000&format=webply
+  // Keep in sync with blocks/header-banner/header-banner.js and the drawer BREAKPOINTS
+  // in blocks/hotspot-media/hotspot-media.js.
+  (() => {
+    if (!('MutationObserver' in window)) return;
+    let done = false;
+    let observer;
+    const preload = (href) => {
+      const link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'image';
+      link.fetchPriority = 'high';
+      link.href = new URL(href, window.location.href).href;
+      document.head.append(link);
+    };
+    const pictureSrc = (picture) => {
+      if (!picture) return null;
+      const source = [...picture.querySelectorAll('source')]
+        .find((s) => (!s.type || s.type === 'image/webp') && (!s.media || window.matchMedia(s.media).matches));
+      return source ? source.getAttribute('srcset') : picture.querySelector('img')?.getAttribute('src');
+    };
+    const heroUrl = (section) => {
+      const banner = section.querySelector('.header-banner');
+      if (banner) {
+        const rows = banner.querySelectorAll(':scope > div');
+        const mobile = rows[4]?.querySelector('picture');
+        const useMobile = mobile && window.matchMedia('(width <= 992px)').matches;
+        return pictureSrc(useMobile ? mobile : rows[0]?.querySelector('picture'));
+      }
+      // hero-slider: first slide's mobile image (2nd picture, if authored) at <= 991px,
+      // else its desktop image; same widths as SLIDE_SOURCES in hero-slider.js
+      const slider = section.querySelector('.hero-slider');
+      if (slider) {
+        const row = [...slider.children].find((r) => r.querySelector('picture img'));
+        const imgs = row ? row.querySelectorAll('picture img') : [];
+        const phone = window.matchMedia('(max-width: 991px)').matches;
+        const img = phone ? (imgs[1] || imgs[0]) : imgs[0];
+        const slideSrc = img?.getAttribute('src');
+        if (!slideSrc || !/\/media_[0-9a-f]+\.\w+(\?|$)/.test(slideSrc)) return null;
+        const hiDpi = window.matchMedia('(min-resolution: 1.5dppx)').matches;
+        const width = phone ? 1200 : (hiDpi ? 2000 : 1440);
+        const slideUrl = new URL(slideSrc, window.location.href);
+        return `${slideUrl.origin}${slideUrl.pathname}?width=${width}&format=webply&optimize=medium`;
+      }
+      const src = section.querySelector('.hotspot-media.drawer picture img')?.getAttribute('src');
+      if (!src || /\.(gif|svg)$/i.test(src.split('?')[0])) return null;
+      const url = new URL(src, window.location.href);
+      return `${url.origin}${url.pathname}?width=2000&format=webply&optimize=medium`;
+    };
+    // Fragments in the first two sections (e.g. the investor-resource-center annual-report
+    // banner, painted as a section background image) were fetched by fragment.js only after
+    // scripts.js, the first section and fragment.js itself had loaded, so their image was
+    // the late, low-priority LCP. Fetch them now — fragment.js reuses the response through
+    // window.fragmentPrefetch — and preload their first section's background image (the
+    // same URL scripts.js decorateSections sets in --section-bg-image) or first picture, plus
+    // the fragment block and its first section's block code.
+    const preloadCode = (name) => {
+      const js = document.createElement('link');
+      js.rel = 'modulepreload';
+      js.href = `/blocks/${name}/${name}.js`;
+      const css = document.createElement('link');
+      css.rel = 'preload';
+      css.as = 'style';
+      // full URL on purpose: aem.js loadCSS skips any <link> whose href attribute equals
+      // its own relative path, so a matching preload would stop the stylesheet being added
+      css.href = new URL(`/blocks/${name}/${name}.css`, window.location.href).href;
+      document.head.append(js, css);
+    };
+    const preloadFragmentHero = (html, path) => {
+      const section = new DOMParser().parseFromString(html, 'text/html').body.firstElementChild;
+      if (!section) return;
+      const attr = (...names) => names.map((n) => section.getAttribute(n)?.trim()).find(Boolean);
+      // mobile background below 992px, as in styles.css (.section.has-mobile-bg-image)
+      const bg = (window.matchMedia('(width < 992px)').matches
+        && attr('data-mobilebackgroundimage', 'data-mobile-background-image'))
+        || attr('data-backgroundimage', 'data-background-image');
+      if (bg) {
+        // scripts.js decodeImageUrl keeps only path + query, served from this site's origin
+        const url = new URL(bg, window.location.href);
+        preload(`${url.pathname}${url.search}`);
+      } else {
+        // fragment.js resolves ./media_ references against the fragment path
+        const src = pictureSrc(section.querySelector('picture'));
+        if (src) preload(new URL(src, new URL(path, window.location.href)).href);
+      }
+      [...section.children]
+        .filter((el) => el.tagName === 'DIV' && el.classList.length && el.className !== 'section-metadata')
+        .forEach((el) => preloadCode(el.classList[0]));
+    };
+    const prefetchFragments = (sections) => {
+      sections.forEach((section) => section.querySelectorAll('.fragment').forEach((block) => {
+        // same path logic as blocks/fragment/fragment.js
+        const link = block.querySelector('a');
+        const raw = link ? link.getAttribute('href') : block.textContent.trim();
+        if (!raw || !raw.startsWith('/') || raw.startsWith('//')) return;
+        const path = raw.replace(/(\.plain)?\.html$/, '');
+        window.fragmentPrefetch = window.fragmentPrefetch || {};
+        if (window.fragmentPrefetch[path]) return;
+        if (!document.querySelector('link[href="/blocks/fragment/fragment.js"]')) preloadCode('fragment');
+        window.fragmentPrefetch[path] = fetch(`${path}.plain.html`)
+          .then((resp) => (resp.ok ? resp.text() : null))
+          .then((html) => {
+            if (html) {
+              try { preloadFragmentHero(html, path); } catch (e) { /* preload is optional */ }
+            }
+            return html;
+          })
+          .catch(() => null);
+      }));
+    };
+    let heroDone = false;
+    const check = (parsingDone) => {
+      if (done) return;
+      const first = document.querySelector('main')?.firstElementChild;
+      if (!first) {
+        if (parsingDone) { done = true; observer.disconnect(); }
+        return;
+      }
+      // wait until a section is complete: the next one has started, or parsing ended
+      if (!heroDone && (first.nextElementSibling || parsingDone)) {
+        heroDone = true;
+        const href = heroUrl(first);
+        if (href) preload(href);
+      }
+      const second = first.nextElementSibling;
+      if (heroDone && (second?.nextElementSibling || parsingDone)) {
+        done = true;
+        observer.disconnect();
+        prefetchFragments([first, second].filter(Boolean));
+      }
+    };
+    observer = new MutationObserver(() => check(false));
+    observer.observe(document, { childList: true, subtree: true });
+    document.addEventListener('readystatechange', () => check(true), { once: true });
+  })();
+</script>
+  </head>
+  <body>
+    <header></header>
+    <main>
+      <div class="error-section container">
+        <h2 id="oh-no">Oh no!</h2>
+        <p>Looks like something went wrong. Please try again</p>
+        <p>
+          <picture>
+            <source type="image/webp" srcset="./media_1b4551efacc274bb636657bd17e249c37b3f9cb3d.svg?width=2000&#x26;format=webply&#x26;optimize=medium" media="(min-width: 600px)">
+            <source type="image/webp" srcset="./media_1b4551efacc274bb636657bd17e249c37b3f9cb3d.svg?width=750&#x26;format=webply&#x26;optimize=medium">
+            <source type="image/svg+xml" srcset="./media_1b4551efacc274bb636657bd17e249c37b3f9cb3d.svg?width=2000&#x26;format=svg&#x26;optimize=medium" media="(min-width: 600px)">
+            <img loading="lazy" alt="" src="./media_1b4551efacc274bb636657bd17e249c37b3f9cb3d.svg?width=750&#x26;format=svg&#x26;optimize=medium" width="650" height="453">
+          </picture>
+        </p>
+        <p><strong><a href="/">Go to Homepage</a></strong></p>
+      </div>
+    </main>
+    <footer></footer>
+  </body>
+</html>

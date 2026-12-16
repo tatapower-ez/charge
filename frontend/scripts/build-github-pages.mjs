@@ -121,10 +121,10 @@ try {
 
 const prefixPath = (value) => {
   if (value.startsWith("/etc.clientlibs/")) {
-    return `https://www.tatapower.com${value}`;
+    return `/charge${value}`;
   }
   if (value.startsWith("/charge/etc.clientlibs/")) {
-    return `https://www.tatapower.com${value.slice("/charge".length)}`;
+    return `${value}`;
   }
   const prefixed =
     value.startsWith("/") &&
@@ -140,7 +140,7 @@ const rewriteMarkup = (content) =>
   content
     .replace(
       /(?:\.\.\/)+etc\.clientlibs\//gi,
-      "https://www.tatapower.com/etc.clientlibs/",
+      "/charge/etc.clientlibs/",
     )
     .replace(
       /(\b(?:href|src|action|poster|content|data-src|data-cmp-filereference|data-background-image-desktop|data-background-image-mobile)\s*=\s*["'])(\/[^"']*)/gi,
