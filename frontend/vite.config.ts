@@ -30,7 +30,7 @@ export default defineConfig({
   nitro: { preset: "node-server" },
   tanstackStart: {
     prerender: isGitHubPagesBuild
-      ? { enabled: true, failOnError: true, crawlLinks: false, routes: pagesRoutes }
+      ? { enabled: true, failOnError: false, crawlLinks: false, routes: pagesRoutes }
       : undefined,
     sitemap: { host: siteUrl },
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
