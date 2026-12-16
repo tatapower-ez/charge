@@ -1,0 +1,14 @@
+.git
+.output
+.wrangler
+.vinxi
+.tanstack
+.nitro
+node_modules
+dist
+dist-ssr
+*.zip
+.env
+.env.*
+src/.env
+src/.env.*

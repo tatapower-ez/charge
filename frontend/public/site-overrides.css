@@ -1,0 +1,2159 @@
+.root.container .breadcrumb {
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid #e8eeed;
+  box-sizing: border-box;
+  display: flex;
+  height: 56px;
+  left: auto;
+  margin: 0;
+  max-width: none;
+  padding: 12px clamp(16px, 5vw, 80px);
+  position: relative;
+  top: auto;
+  transform: none;
+  width: 100%;
+  z-index: auto;
+}
+
+body:has(.header-container.has-global-header-strip) .root.container .breadcrumb.dark {
+  background-color: #fff;
+  left: auto;
+  max-width: none;
+  padding: 12px clamp(16px, 5vw, 80px);
+  position: relative;
+  top: auto;
+  transform: none;
+  z-index: auto;
+}
+
+.cmp-experiencefragment--header .header-navigation,
+.cmp-experiencefragment--header .global-header-strip,
+.cmp-experiencefragment--header .header-container,
+.cmp-experiencefragment--header .header-top,
+.cmp-experiencefragment--header .header-base,
+.cmp-experiencefragment--header .header-base-container {
+  background-color: #062824 !important;
+  background-image: none !important;
+}
+
+.root.container .breadcrumb .cmp-breadcrumb {
+  display: block;
+  min-width: 0;
+  width: 100%;
+}
+
+.root.container .breadcrumb .cmp-breadcrumb__list {
+  align-items: center;
+  display: flex;
+  list-style: none;
+  margin: 0;
+  overflow: hidden;
+  padding: 0;
+  white-space: nowrap;
+  width: 100%;
+}
+
+.root.container .breadcrumb .cmp-breadcrumb__item {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.root.container .breadcrumb .cmp-breadcrumb__item--active {
+  flex: 0 1 auto;
+  overflow: hidden;
+}
+
+.root.container .breadcrumb .cmp-breadcrumb__item--active > span:last-of-type {
+  display: inline-block;
+  max-width: 70vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+.root.container .breadcrumb ol li .separator,
+.root.container .breadcrumb ol li a,
+.root.container .breadcrumb ol li span:last-of-type {
+  color: #062824;
+}
+
+.header-navigation .header-top .header-right .search-icon,
+.header-navigation .header-top .header-right .search-close-icon {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+.header-navigation .header-top .header-right .search-icon:focus-visible,
+.header-navigation .header-top .header-right .search-close-icon:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.header-navigation .header-top .header-right .search-keywords {
+  color: #052523;
+}
+
+.header-navigation .header-top .header-right .search-keywords a {
+  color: #052523;
+}
+
+.header-navigation .header-top .header-right .search-results:not(.hide) {
+  background: #062824;
+  max-height: min(60vh, 360px);
+  overflow-y: auto;
+  padding: 0 16px 16px;
+}
+
+.header-navigation .header-top .header-right .search-results li {
+  list-style: none;
+  padding: 8px 0;
+}
+
+.header-navigation .header-top .header-right .search-results a {
+  color: #f8f5ec;
+  display: block;
+  text-decoration: none;
+}
+
+.header-navigation .header-top .header-right .search-results a:hover,
+.header-navigation .header-top .header-right .search-results a:focus-visible {
+  text-decoration: underline;
+}
+
+.header-navigation .header-top .header-right .search-results .search-no-results {
+  color: #f8f5ec;
+}
+
+.cmp-experiencefragment--footer
+  .container.responsivegrid.sub-footer-wrapper:not(.mobile-only)
+  > .custom-container {
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: 1440px;
+  padding: 12px clamp(16px, 5vw, 80px);
+  width: 100%;
+}
+
+.cmp-experiencefragment--footer
+  .container.responsivegrid.sub-footer-wrapper:not(.mobile-only)
+  > .custom-container
+  > .cmp-custom-container
+  > .custom-Grid.grid-container.grid-col-3.sm-grid-col-1 {
+  align-items: center;
+  display: grid;
+  gap: clamp(16px, 3vw, 40px);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.cmp-experiencefragment--footer
+  .container.responsivegrid.sub-footer-wrapper.mobile-only
+  .footer-accordion-toggle {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  justify-content: space-between;
+  padding: 12px 16px;
+  text-align: left;
+  width: 100%;
+}
+
+.cmp-experiencefragment--footer
+  .container.responsivegrid.sub-footer-wrapper.mobile-only
+  .footer-accordion-toggle::after {
+  content: "+";
+  font-size: 1.25rem;
+}
+
+.cmp-experiencefragment--footer
+  .container.responsivegrid.sub-footer-wrapper.mobile-only
+  .footer-accordion-toggle[aria-expanded="true"]::after {
+  content: "-";
+}
+
+.cmp-experiencefragment--footer
+  .container.responsivegrid.sub-footer-wrapper.mobile-only
+  .titleandlist__links__list[hidden] {
+  display: none !important;
+}
+
+.cmp-experiencefragment--footer
+  .container.responsivegrid.sub-footer-wrapper.mobile-only
+  .titleandlist__links__list:not([hidden]) {
+  display: block !important;
+}
+
+.root.container .hero-banner-blue #progressCarousel .carousel-inner {
+  display: grid;
+  overflow: hidden;
+}
+
+.root.container .hero-banner-blue #progressCarousel .carousel-inner > .carousel-item {
+  display: block;
+  grid-area: 1 / 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(1rem);
+  transition:
+    opacity 450ms ease,
+    transform 450ms ease;
+  visibility: hidden;
+  width: 100%;
+}
+
+.root.container .hero-banner-blue #progressCarousel .carousel-inner > .carousel-item.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+  visibility: visible;
+  z-index: 1;
+}
+
+.root.container .charging-station .map-container #map {
+  align-items: center;
+  background: #020b08;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.root.container .charging-station .map-container #map .locator-map-image {
+  display: block;
+  height: 100%;
+  max-height: 500px;
+  max-width: 100%;
+  object-fit: contain;
+  width: auto;
+}
+
+@media (max-width: 991px) {
+  .root.container .breadcrumb {
+    height: 48px;
+    padding: 10px 16px;
+  }
+
+  body:has(.header-container.has-global-header-strip) .root.container .breadcrumb.dark {
+    height: 48px;
+    padding: 10px 16px;
+  }
+
+  .root.container .breadcrumb .cmp-breadcrumb__item--active > span:last-of-type {
+    max-width: calc(100vw - 120px);
+  }
+
+  .cmp-experiencefragment--footer
+    .container.responsivegrid.sub-footer-wrapper:not(.mobile-only)
+    > .custom-container
+    > .cmp-custom-container
+    > .custom-Grid.grid-container.grid-col-3.sm-grid-col-1 {
+    align-items: start;
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cmp-experiencefragment--footer
+    .container.responsivegrid.sub-footer-wrapper:not(.mobile-only)
+    .footer-sub-nav
+    .footer-list {
+    display: none;
+  }
+}
+
+@media (min-width: 992px) {
+  .cmp-experiencefragment--footer .container.responsivegrid.sub-footer-wrapper.mobile-only {
+    display: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .root.container .hero-banner-blue #progressCarousel .carousel-inner > .carousel-item {
+      transition: none;
+    }
+  }
+}
+
+.trip-planner-page .trip-planner-essentials {
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: 1440px;
+  padding: 32px clamp(16px, 5vw, 80px) 72px;
+}
+
+.trip-planner-page .trip-planner-essentials__header {
+  margin-bottom: 28px;
+}
+
+.trip-planner-page .trip-planner-essentials__header h2 {
+  font-family: Syne, sans-serif;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+
+.trip-planner-page .trip-planner-essentials__header p {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.trip-planner-page .trip-planner-cards {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.trip-planner-page .trip-planner-card {
+  background: #fff;
+  border: 1px solid #e8eeed;
+  border-radius: 12px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 240px;
+  padding: 24px;
+}
+
+.trip-planner-page .trip-planner-card img {
+  display: block;
+  height: 56px;
+  margin-bottom: 20px;
+  object-fit: contain;
+  width: 56px;
+}
+
+.trip-planner-page .trip-planner-card h3 {
+  font-family: Outfit, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  margin: 0 0 20px;
+}
+
+.trip-planner-page .trip-planner-card a {
+  color: #062824;
+  font-weight: 600;
+  margin-top: auto;
+  text-underline-offset: 3px;
+  width: fit-content;
+}
+
+.trip-planner-page .trip-planner-card a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .trip-planner-page .trip-planner-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .trip-planner-page .trip-planner-essentials {
+    padding-bottom: 48px;
+    padding-top: 24px;
+  }
+
+  .trip-planner-page .trip-planner-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+body.page-not-found {
+  background: #fff;
+  color: #080808;
+  margin: 0;
+}
+
+.error-page.error-404 {
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  overflow: hidden;
+  padding: 22px 24px;
+  text-align: center;
+  width: 100%;
+}
+
+.error-page.error-404 .heading {
+  color: #080808;
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(30px, 4vw, 36px);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.error-page.error-404 .sub-heading {
+  color: #080808;
+  font-family: "Outfit", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  margin: 12px 0 0;
+}
+
+.error-page.error-404 .error-page__artwork {
+  animation: error-page-artwork-drift 16s ease-in-out infinite;
+  aspect-ratio: 650 / 453;
+  background: url("./404_media.svg") center / contain no-repeat;
+  backface-visibility: hidden;
+  flex: 1 1 auto;
+  margin-top: 12px;
+  max-height: 360px;
+  min-height: 230px;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  width: min(80vw, 450px);
+  will-change: transform;
+}
+
+.error-page.error-404 .error-page__action {
+  margin: auto 0 0;
+}
+
+.error-page.error-404 .error-page__action a {
+  align-items: center;
+  border: 1px solid #171717;
+  color: #080808;
+  display: inline-flex;
+  font-family: "Outfit", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  gap: 8px;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 18px;
+  text-decoration: none;
+}
+
+.error-page.error-404 .error-page__action a:focus-visible {
+  outline: 2px solid #062824;
+  outline-offset: 4px;
+}
+
+@keyframes error-page-artwork-drift {
+  0%,
+  100% {
+    transform: perspective(1200px) rotateX(1deg) rotateY(-1.5deg) scale(1);
+  }
+
+  50% {
+    transform: perspective(1200px) rotateX(-1deg) rotateY(1.5deg) scale(1.035);
+  }
+}
+
+@media (max-width: 600px) {
+  .error-page.error-404 {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 24px 16px;
+  }
+
+  .error-page.error-404 .heading {
+    font-size: 32px;
+  }
+
+  .error-page.error-404 .sub-heading {
+    max-width: 320px;
+  }
+
+  .error-page.error-404 .error-page__artwork {
+    min-height: 200px;
+    width: min(92vw, 450px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .error-page.error-404 .error-page__artwork {
+    animation: none;
+    will-change: auto;
+  }
+}
+html {
+  overflow-x: hidden;
+}
+
+.header-navigation .global-header-strip .language-switcher {
+  display: block !important;
+  position: relative;
+}
+
+.language-menu {
+  background: #fff;
+  border: 1px solid #d5deea;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+  color: #062824;
+  min-width: 190px;
+  padding: 12px;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 10000;
+}
+
+.language-menu[hidden] {
+  display: none !important;
+}
+
+.language-menu label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.language-menu select {
+  background: #fff;
+  border: 1px solid #8a9a98;
+  border-radius: 4px;
+  color: #062824;
+  font: inherit;
+  padding: 8px;
+  width: 100%;
+}
+
+.language-translation-note {
+  font-size: 0.75rem;
+  margin: 8px 0 0;
+}
+
+.language-status {
+  font-size: 0.75rem;
+  margin: 8px 0 0;
+}
+
+.site-translation-widget {
+  height: 1px;
+  left: -10000px;
+  overflow: hidden;
+  position: absolute;
+  width: 1px;
+}
+
+iframe.goog-te-banner-frame.skiptranslate {
+  display: none !important;
+}
+
+body {
+  top: 0 !important;
+}
+
+@media (max-width: 991px) {
+  .header-navigation .navigation-container.menu-open .cmp-navigation {
+    align-items: stretch;
+    display: block !important;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .header-navigation .navigation-container.menu-open .cmp-navigation > .cmp-navigation__group {
+    max-width: none;
+    overflow: visible;
+    width: 100%;
+  }
+
+  .header-navigation .navigation-container.menu-open .cmp-navigation .cmp-navigation__children {
+    display: block !important;
+    overflow: visible;
+    padding: 12px 16px 24px;
+    width: 100%;
+  }
+
+  .header-navigation
+    .navigation-container.menu-open
+    .cmp-navigation
+    .cmp-navigation__children
+    > .cmp-navigation__group {
+    display: none !important;
+  }
+
+  .header-navigation
+    .navigation-container.menu-open
+    .cmp-navigation
+    .cmp-navigation__children
+    > .cmp-navigation__group.active {
+    display: grid !important;
+    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0 0 16px;
+    width: 100%;
+  }
+
+  .header-navigation
+    .navigation-container.menu-open
+    .cmp-navigation
+    .cmp-navigation__children
+    > .cmp-navigation__group.active
+    > li {
+    box-sizing: border-box;
+    height: auto !important;
+    min-height: 132px;
+    width: auto !important;
+  }
+
+  .header-navigation
+    .navigation-container.menu-open
+    .cmp-navigation
+    .cmp-navigation__children
+    > .cmp-navigation__group.active
+    > li
+    > a {
+    align-items: flex-start;
+    box-sizing: border-box;
+    display: flex !important;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between;
+    line-height: 1.25;
+    overflow: hidden;
+    padding: 12px !important;
+    position: relative;
+    width: 100%;
+  }
+
+  .header-navigation
+    .navigation-container.menu-open
+    .cmp-navigation
+    .cmp-navigation__children
+    > .cmp-navigation__group.active
+    > li
+    > a
+    > img {
+    align-self: flex-end;
+    height: 48px !important;
+    max-height: 48px !important;
+    max-width: 100%;
+    object-fit: contain;
+    position: static !important;
+    width: 48px !important;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 991px) {
+  .header-navigation
+    .navigation-container.menu-open
+    .cmp-navigation
+    .cmp-navigation__children
+    > .cmp-navigation__group.active {
+    grid-template-columns: repeat(auto-fill, 193px);
+  }
+
+  .header-navigation
+    .navigation-container.menu-open
+    .cmp-navigation
+    .cmp-navigation__children
+    > .cmp-navigation__group.active
+    > li {
+    height: 193px !important;
+    min-height: 193px;
+    width: 193px !important;
+  }
+
+  .header-navigation
+    .navigation-container.menu-open
+    .cmp-navigation
+    .cmp-navigation__children
+    > .cmp-navigation__group.active
+    > li
+    > a {
+    padding: 20px !important;
+  }
+
+  .header-navigation
+    .navigation-container.menu-open
+    .cmp-navigation
+    .cmp-navigation__children
+    > .cmp-navigation__group.active
+    > li
+    > a
+    > img {
+    bottom: 0 !important;
+    height: auto !important;
+    left: 0 !important;
+    max-height: 98px !important;
+    max-width: 100%;
+    position: absolute !important;
+    width: 193px !important;
+  }
+}
+
+.unique-opportunities-people .articlelist {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 78%), rgb(255 255 255 / 78%)),
+    url("/__l5e/assets-v1/3c6b8e27-7725-418c-94b4-7190360063bd/Public-EV-charging-731f8d.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.logo-strip--train {
+  animation: partner-logo-train 45s linear infinite;
+  will-change: transform;
+  width: max-content;
+}
+
+.logo-strip--train .imageScroll {
+  align-items: center;
+  display: flex;
+  flex: 0 0 auto;
+}
+
+.logo-strip--train .imageScroll img {
+  flex: 0 0 160px;
+  height: 60px;
+  object-fit: contain;
+  padding: 0 24px;
+  width: 160px;
+}
+
+.logo-strip--train:hover {
+  animation-play-state: paused;
+}
+
+@keyframes partner-logo-train {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-strip--train {
+    animation: none;
+    transform: none;
+    width: auto;
+  }
+
+  .logo-strip--train .imageScroll--duplicate {
+    display: none;
+  }
+}
+
+.root.container .bannerwithcta .energy-consumption-wrapper--tomtom-map {
+  align-items: center;
+  box-sizing: border-box;
+  height: 520px;
+  justify-content: flex-end;
+  padding: clamp(16px, 4vw, 48px);
+}
+
+.tomtom-map-panel {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 18%);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 460px;
+  max-width: 760px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.tomtom-map-panel__heading {
+  color: #062824;
+  flex: 0 0 auto;
+  font-family: Syne, sans-serif;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  line-height: 1.25;
+  margin: 0;
+  padding: 16px 20px;
+}
+
+.tomtom-map-panel__frame {
+  background: #eef4f3;
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+}
+
+.tomtom-map-panel__canvas {
+  display: block;
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.tomtom-map-panel__status {
+  align-items: center;
+  color: #062824;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+}
+
+@media (max-width: 991px) {
+  .root.container .bannerwithcta .energy-consumption-wrapper--tomtom-map {
+    height: auto;
+    min-height: 400px;
+    padding: 24px;
+  }
+
+  .tomtom-map-panel {
+    height: 380px;
+  }
+}
+
+@media (max-width: 600px) {
+  .root.container .bannerwithcta .energy-consumption-wrapper--tomtom-map {
+    min-height: 360px;
+    padding: 16px;
+  }
+
+  .tomtom-map-panel {
+    height: 340px;
+  }
+
+  .tomtom-map-panel__heading {
+    padding: 14px 16px;
+  }
+}
+
+[data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"] #main-content {
+  color: #19332f;
+  font-family: "Outfit", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+[data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"]
+  #main-content
+  .hero-bannner-heading
+  h1,
+[data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"] #main-content h2,
+[data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"]
+  #main-content
+  #stepper-form-wrapper
+  h2,
+[data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"] #main-content h3,
+[data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"] #main-content h4 {
+  color: #062824;
+  font-family: "Syne", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+[data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"] #main-content h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+[data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"] #main-content h2 {
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+}
+
+[data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"] #main-content h3 {
+  font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+}
+
+[data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"]
+  #main-content
+  :is(p, li, .employee-bio-content .desc) {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(1rem, 0.96rem + 0.16vw, 1.125rem);
+  line-height: 1.75;
+}
+
+[data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"]
+  #main-content
+  .policy-document-heading {
+  margin-bottom: clamp(12px, 1.8vw, 20px);
+}
+
+[data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"]
+  #main-content
+  .policy-document-description {
+  max-width: 78ch;
+}
+
+[data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"]
+  #main-content
+  .employee-bio-content
+  .title {
+  font-family: "Syne", sans-serif;
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+[data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"]
+  #main-content
+  .cmp-accordion__title {
+  font-family: "Outfit", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+[data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"]
+  #main-content
+  #stepper-form-wrapper
+  .stepper-form-container
+  a[aria-current="location"] {
+  background-color: rgb(6 40 36 / 12%);
+  color: #062824;
+  font-weight: 600;
+}
+
+[data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"]
+  #main-content
+  #big-public
+  .employee-bio {
+  overflow: hidden;
+}
+
+[data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"]
+  #main-content
+  #big-public
+  .employee-bio-inner {
+  display: flex !important;
+  height: auto !important;
+  margin: 0;
+  overflow: visible;
+  touch-action: pan-y;
+  transition: transform 420ms ease;
+  width: 100%;
+}
+
+[data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"]
+  #main-content
+  #big-public
+  .employee-bio-inner
+  > li.item {
+  align-items: stretch;
+  display: flex !important;
+  flex: 0 0 100% !important;
+  flex-direction: row !important;
+  float: none !important;
+  height: auto !important;
+  list-style: none;
+  margin: 0;
+  min-height: 0 !important;
+  min-width: 0;
+  width: 100% !important;
+}
+
+[data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"]
+  #main-content
+  #big-public
+  .employee-bio-content {
+  background-color: #f8f5ec;
+  box-sizing: border-box;
+  color: #19332f;
+  display: flex;
+  flex: 1 1 50%;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  min-width: 0;
+  padding: clamp(24px, 4vw, 48px);
+  width: 50%;
+}
+
+[data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"]
+  #main-content
+  #big-public
+  .employee-bio-content
+  .title {
+  color: #062824;
+  font-family: "Syne", sans-serif;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 16px;
+}
+
+[data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"]
+  #main-content
+  #big-public
+  .employee-bio-content
+  .desc {
+  color: #19332f;
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(1rem, 0.96rem + 0.16vw, 1.125rem);
+  line-height: 1.7;
+  margin: 0;
+}
+
+[data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"]
+  #main-content
+  #big-public
+  .employee-bio-content
+  .bottom-content {
+  display: none;
+}
+
+[data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"]
+  #main-content
+  #big-public
+  .employee-bio-image {
+  aspect-ratio: 4 / 3;
+  flex: 0 0 50%;
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  width: 50%;
+}
+
+[data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"]
+  #main-content
+  #big-public
+  .employee-bio-image
+  picture {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+[data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"]
+  #main-content
+  #big-public
+  .employee-bio-image
+  img {
+  display: block;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  [data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"]
+    #main-content
+    #big-public
+    .employee-bio-inner
+    > li.item {
+    flex-direction: column !important;
+  }
+
+  [data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"]
+    #main-content
+    #big-public
+    .employee-bio-content {
+    flex: 0 0 auto;
+    padding: 24px;
+    width: 100%;
+  }
+
+  [data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"]
+    #main-content
+    #big-public
+    .employee-bio-image {
+    aspect-ratio: 16 / 9;
+    flex: 0 0 auto;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"]
+    #main-content
+    #big-public
+    .employee-bio-inner {
+    transition: none;
+  }
+}
+
+.cmp-experiencefragment--footer {
+  background-color: #062824;
+  color: #f8f5ec;
+  width: 100%;
+}
+
+.cmp-experiencefragment--footer .container.responsivegrid.sub-footer-wrapper,
+.cmp-experiencefragment--footer .container.responsivegrid.sub-footer-wrapper.blue-theme,
+.cmp-experiencefragment--footer .container.responsivegrid.sub-footer-wrapper.mobile-only.blue-theme,
+.cmp-experiencefragment--footer .container.responsivegrid.sub-footer-wrapper > .custom-container,
+.cmp-experiencefragment--footer
+  .container.responsivegrid.sub-footer-wrapper
+  > .custom-container
+  > .cmp-custom-container,
+.cmp-experiencefragment--footer .sub-footer-wrapper .custom-container,
+.cmp-experiencefragment--footer .sub-footer-wrapper .cmp-custom-container {
+  background-color: #062824 !important;
+  background-image: none !important;
+}
+
+.cmp-experiencefragment--footer .footer-list,
+.cmp-experiencefragment--footer .footer-list-wrapper,
+.cmp-experiencefragment--footer .titleandlist__links,
+.cmp-experiencefragment--footer .titleandlist__links__block,
+.cmp-experiencefragment--footer .titleandlist__links__list {
+  background-color: #062824 !important;
+  background-image: none !important;
+}
+
+.cmp-experiencefragment--footer .footer-section-one > .custom-container {
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: 1440px;
+  padding: clamp(28px, 4vw, 52px) clamp(20px, 5vw, 80px);
+  width: 100%;
+}
+
+.cmp-experiencefragment--footer .footer-section-one > .custom-container > .cmp-custom-container {
+  background-color: #062824 !important;
+  background-image: none !important;
+}
+
+.cmp-experiencefragment--footer
+  .footer-section-one
+  .custom-Grid.grid-container.grid-col-2.__in-2-8 {
+  align-items: start;
+  display: grid;
+  gap: clamp(24px, 4vw, 56px);
+  grid-template-columns: minmax(150px, 0.8fr) minmax(0, 3.2fr);
+  margin: 0 auto;
+  max-width: 1440px;
+}
+
+.cmp-experiencefragment--footer .footer-section-one .footer-logo img {
+  display: block;
+  height: auto;
+  max-width: 180px;
+  width: 100%;
+}
+
+.cmp-experiencefragment--footer
+  .footer-section-one
+  .custom-Grid.grid-container.grid-col-4.sm-grid-col-1 {
+  display: grid;
+  gap: clamp(16px, 2vw, 28px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.cmp-experiencefragment--footer .footer-section-one .custom-Grid > .grid-item,
+.cmp-experiencefragment--footer .footer-section-one .aem-GridColumn {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.cmp-experiencefragment--footer .footer-section-one .titleandlist__links__title {
+  margin-bottom: 12px;
+}
+
+.cmp-experiencefragment--footer .footer-section-one .titleandlist__links__title p {
+  color: #f8f5ec;
+  font-family: "Outfit", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.cmp-experiencefragment--footer .footer-section-one .titleandlist__links__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cmp-experiencefragment--footer .footer-section-one .titleandlist__links__item {
+  margin: 0 0 8px;
+}
+
+.cmp-experiencefragment--footer .footer-section-one .titleandlist__links__item a {
+  color: #f8f5ec;
+  font-family: "Outfit", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-decoration: none;
+  text-transform: none;
+}
+
+.page:not([data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"])
+  .root.container
+  .employee-bio {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.page:not([data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"])
+  .root.container
+  .employee-bio-inner
+  > li.item {
+  scroll-snap-align: start;
+}
+
+.cmp-experiencefragment--footer .footer-section-one .titleandlist__links__item a:hover,
+.cmp-experiencefragment--footer .footer-section-one .titleandlist__links__item a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cmp-experiencefragment--footer .sub-footer-wrapper:not(.mobile-only) > .custom-container {
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: 1440px;
+  padding: 14px clamp(20px, 5vw, 80px);
+  width: 100%;
+}
+
+.cmp-experiencefragment--footer
+  .sub-footer-wrapper:not(.mobile-only)
+  > .custom-container
+  > .cmp-custom-container {
+  background-color: #062824 !important;
+  background-image: none !important;
+}
+
+.cmp-experiencefragment--footer
+  .container.responsivegrid.sub-footer-wrapper:not(.mobile-only)
+  > .custom-container
+  > .cmp-custom-container
+  > .custom-Grid.grid-container.grid-col-3.sm-grid-col-1 {
+  align-items: center;
+  display: grid;
+  gap: clamp(16px, 2.5vw, 36px);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr) minmax(140px, 0.8fr);
+}
+
+.cmp-experiencefragment--footer .sub-footer-wrapper:not(.mobile-only) .copy-right p {
+  color: #f8f5ec;
+  font-family: "Outfit", sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.cmp-experiencefragment--footer .sub-footer-wrapper:not(.mobile-only) .footer__sns__list {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-end;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 991px) {
+  .cmp-experiencefragment--footer
+    .footer-section-one
+    .custom-Grid.grid-container.grid-col-2.__in-2-8 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cmp-experiencefragment--footer
+    .footer-section-one
+    .custom-Grid.grid-container.grid-col-4.sm-grid-col-1 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cmp-experiencefragment--footer
+    .container.responsivegrid.sub-footer-wrapper:not(.mobile-only)
+    > .custom-container
+    > .cmp-custom-container
+    > .custom-Grid.grid-container.grid-col-3.sm-grid-col-1 {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .cmp-experiencefragment--footer
+    .container.responsivegrid.sub-footer-wrapper:not(.mobile-only)
+    > .custom-container
+    > .cmp-custom-container
+    > .custom-Grid.grid-container.grid-col-3.sm-grid-col-1
+    > .grid-item:first-child {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .cmp-experiencefragment--footer
+    .container.responsivegrid.sub-footer-wrapper:not(.mobile-only)
+    .footer-sub-nav
+    .footer-list {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .cmp-experiencefragment--footer .footer-section-one > .custom-container {
+    padding: 28px 20px;
+  }
+
+  .cmp-experiencefragment--footer
+    .footer-section-one
+    .custom-Grid.grid-container.grid-col-4.sm-grid-col-1 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cmp-experiencefragment--footer
+    .container.responsivegrid.sub-footer-wrapper:not(.mobile-only)
+    > .custom-container
+    > .cmp-custom-container
+    > .custom-Grid.grid-container.grid-col-3.sm-grid-col-1 {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+  }
+
+  .cmp-experiencefragment--footer
+    .container.responsivegrid.sub-footer-wrapper:not(.mobile-only)
+    > .custom-container
+    > .cmp-custom-container
+    > .custom-Grid.grid-container.grid-col-3.sm-grid-col-1
+    > .grid-item:first-child {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .cmp-experiencefragment--footer .sub-footer-wrapper:not(.mobile-only) .footer__sns__list {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 991px) {
+  .cmp-experiencefragment--footer
+    .container.responsivegrid.sub-footer-wrapper.mobile-only
+    .titleandlist__links__block {
+    align-items: center;
+    column-gap: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .cmp-experiencefragment--footer
+    .container.responsivegrid.sub-footer-wrapper.mobile-only
+    .titleandlist__links__title {
+    flex: 0 0 auto;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .cmp-experiencefragment--footer
+    .container.responsivegrid.sub-footer-wrapper.mobile-only
+    .titleandlist__links__list:not([hidden]) {
+    align-items: center;
+    column-gap: clamp(10px, 1.8vw, 16px);
+    display: flex !important;
+    flex: 1 1 0;
+    flex-wrap: wrap;
+    min-width: 0;
+    row-gap: 6px;
+  }
+
+  .cmp-experiencefragment--footer
+    .container.responsivegrid.sub-footer-wrapper.mobile-only
+    .titleandlist__links__item {
+    margin: 0;
+  }
+}
+
+.cmp-experiencefragment--footer
+  .footer-section-one
+  .custom-Grid.grid-container.grid-col-2.__in-2-8
+  > .grid-item:first-child,
+.cmp-experiencefragment--footer .footer-section-one .footer-logo {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.cmp-experiencefragment--footer
+  .footer-section-one
+  .custom-Grid.grid-container.grid-col-2.__in-2-8 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cmp-experiencefragment--footer .footer-section-one .footer-logo {
+  width: 100%;
+}
+
+.cmp-experiencefragment--footer .footer-section-one .footer-logo .cmp-image__link {
+  display: inline-flex;
+}
+
+.cmp-experiencefragment--footer .footer-section-one .footer-logo img {
+  margin: 0 auto;
+}
+
+.cmp-experiencefragment--footer .footer-section-one .titleandlist__links__title p {
+  font-family: "Outfit", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.cmp-experiencefragment--footer .footer-section-one .titleandlist__links__item a {
+  font-family: "Outfit", sans-serif;
+  line-height: 1.55;
+}
+
+@media (max-width: 991px) {
+  .cmp-experiencefragment--footer
+    .footer-section-one
+    .custom-Grid.grid-container.grid-col-4.sm-grid-col-1 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cmp-experiencefragment--footer
+    .footer-section-one
+    .custom-Grid.grid-container.grid-col-4.sm-grid-col-1
+    .titleandlist__links__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+
+  .cmp-experiencefragment--footer
+    .footer-section-one
+    .custom-Grid.grid-container.grid-col-4.sm-grid-col-1
+    .titleandlist__links__item {
+    flex: 0 1 auto;
+    margin: 0;
+  }
+
+  .cmp-experiencefragment--footer
+    .container.responsivegrid.sub-footer-wrapper:not(.mobile-only)
+    > .custom-container
+    > .cmp-custom-container
+    > .custom-Grid.grid-container.grid-col-3.sm-grid-col-1 {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.8fr) minmax(110px, 0.8fr);
+    text-align: left;
+  }
+
+  .cmp-experiencefragment--footer
+    .container.responsivegrid.sub-footer-wrapper:not(.mobile-only)
+    > .custom-container
+    > .cmp-custom-container
+    > .custom-Grid.grid-container.grid-col-3.sm-grid-col-1
+    > .grid-item:first-child {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .cmp-experiencefragment--footer
+    .sub-footer-wrapper:not(.mobile-only)
+    .footer-sub-nav
+    .custom-Grid.grid-container.grid-col-4.sm-grid-col-1 {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  .cmp-experiencefragment--footer
+    .sub-footer-wrapper:not(.mobile-only)
+    .footer-sub-nav
+    .custom-Grid.grid-container.grid-col-4.sm-grid-col-1
+    > .grid-item {
+    flex: 0 0 auto;
+    width: auto !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .cmp-experiencefragment--footer
+    .container.responsivegrid.sub-footer-wrapper:not(.mobile-only)
+    > .custom-container
+    > .cmp-custom-container
+    > .custom-Grid.grid-container.grid-col-3.sm-grid-col-1 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cmp-experiencefragment--footer
+    .container.responsivegrid.sub-footer-wrapper:not(.mobile-only)
+    > .custom-container
+    > .cmp-custom-container
+    > .custom-Grid.grid-container.grid-col-3.sm-grid-col-1
+    > .grid-item:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.site-motion-reveal {
+  transition:
+    opacity 620ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    transform 620ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    box-shadow 260ms ease;
+}
+
+.root.container .site-motion-card {
+  transition:
+    opacity 620ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    transform 260ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    box-shadow 260ms ease;
+}
+
+[data-site-motion-ready="true"] .site-motion-reveal:not(.site-motion-visible) {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition-delay: calc(var(--site-motion-order, 0) * 55ms);
+}
+
+[data-site-motion-ready="true"] .site-motion-reveal.site-motion-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.root.container :is(a, button, [role="button"]) {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root.container .site-motion-card:focus-within {
+    box-shadow: 0 12px 30px rgb(6 40 36 / 14%);
+    transform: translate3d(0, -3px, 0);
+  }
+
+  .root.container :is(a, button, [role="button"]):active {
+    transform: scale(0.985);
+  }
+
+  .cmp-experiencefragment--header .cmp-ctafloater__item:focus-visible {
+    background-color: rgb(6 40 36 / 12%);
+    border-radius: 6px;
+    transform: scale(1.03);
+  }
+
+  .cmp-experiencefragment--header .cmp-ctafloater__item:focus-visible .cmp-ctafloater__icon img {
+    transform: translateX(3px) scale(1.08) rotate(-2deg);
+  }
+
+  .cmp-experiencefragment--header .cmp-ctafloater__item:active {
+    transform: scale(0.985);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .root.container .site-motion-card:hover {
+    box-shadow: 0 12px 30px rgb(6 40 36 / 14%);
+    transform: translate3d(0, -4px, 0);
+  }
+
+  .cmp-experiencefragment--header .cmp-ctafloater__item:hover {
+    background-color: rgb(6 40 36 / 12%);
+    border-radius: 6px;
+    transform: scale(1.03);
+  }
+
+  .cmp-experiencefragment--header .cmp-ctafloater__item:hover .cmp-ctafloater__icon img {
+    transform: translateX(3px) scale(1.08) rotate(-2deg);
+  }
+}
+
+.cmp-experiencefragment--header .cmp-ctafloater__item {
+  transform-origin: center;
+}
+
+.cmp-experiencefragment--header .cmp-ctafloater__icon img {
+  transform-origin: center;
+}
+
+.cmp-experiencefragment--header .cmp-ctafloater__item:focus-visible {
+  outline: 2px solid #062824;
+  outline-offset: 2px;
+}
+
+body.page-not-found .cmp-experiencefragment--header .cmp-ctafloater {
+  display: none !important;
+}
+
+.charger-station-container .charging-station .map-container #map {
+  height: clamp(320px, 45vw, 661px);
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.charger-station-container .charging-station .map-container #map .tomtom-map-panel__canvas {
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.charger-station-container .charging-station .map-container #map .tomtom-map-panel__status {
+  background: #eef4f3;
+  height: 100%;
+}
+
+.cmp-experiencefragment--header .cmp-ctafloater {
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  background: hsla(0, 0%, 100%, 0.25);
+  border: 1px solid hsla(0, 0%, 100%, 0.3);
+  box-sizing: border-box;
+  box-shadow:
+    0 8px 16px rgb(0 0 0 / 15%),
+    inset 0 1px 0 rgb(255 255 255 / 18%);
+  height: 203px;
+  overflow: hidden;
+  padding-inline: 8px;
+  transition:
+    width 320ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    opacity 250ms ease,
+    transform 320ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  width: 58px;
+}
+
+.cmp-experiencefragment--header .cmp-ctafloater__item {
+  flex-direction: row;
+  justify-content: flex-start;
+  min-width: 0;
+  overflow: hidden !important;
+  width: 100%;
+}
+
+.cmp-experiencefragment--header .cmp-ctafloater__icon {
+  background: hsla(0, 0%, 89%, 0.4);
+  border: 0;
+  box-shadow: none;
+  flex: 0 0 40px;
+  transition:
+    background-color 240ms ease,
+    box-shadow 360ms ease,
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cmp-experiencefragment--header .cmp-ctafloater__icon img {
+  filter: brightness(0) saturate(100%) invert(25%) sepia(26%) saturate(1090%) hue-rotate(121deg)
+    brightness(94%) contrast(91%);
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cmp-experiencefragment--header .cmp-ctafloater__panel {
+  min-width: 0;
+  overflow: hidden !important;
+}
+
+.cmp-experiencefragment--header .cmp-ctafloater__label {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: #052523;
+  display: block !important;
+  flex: 0 1 0;
+  margin-left: 0;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding: 0;
+  pointer-events: none;
+  text-align: left;
+  text-overflow: ellipsis;
+  transform: none;
+  transition:
+    color 180ms ease,
+    max-width 320ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    margin-left 250ms ease,
+    opacity 220ms ease,
+    visibility 220ms ease;
+  visibility: hidden;
+  white-space: nowrap;
+  width: 0;
+}
+
+.cmp-experiencefragment--header .cmp-ctafloater:focus-within,
+.cmp-experiencefragment--header .cmp-ctafloater:hover,
+.cmp-experiencefragment--header .cmp-ctafloater.is-expanded {
+  align-items: stretch;
+  width: min(209px, calc(100vw - 20px));
+}
+
+.cmp-experiencefragment--header .cmp-ctafloater:focus-within .cmp-ctafloater__label,
+.cmp-experiencefragment--header .cmp-ctafloater:hover .cmp-ctafloater__label,
+.cmp-experiencefragment--header .cmp-ctafloater.is-expanded .cmp-ctafloater__label {
+  flex: 0 1 auto;
+  margin-left: 8px;
+  max-width: calc(100% - 48px);
+  opacity: 1;
+  visibility: visible;
+  width: auto;
+}
+
+.cmp-experiencefragment--header .cmp-ctafloater:focus-within .cmp-ctafloater__separator,
+.cmp-experiencefragment--header .cmp-ctafloater:hover .cmp-ctafloater__separator,
+.cmp-experiencefragment--header .cmp-ctafloater.is-expanded .cmp-ctafloater__separator {
+  align-self: stretch;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cmp-experiencefragment--header .cmp-ctafloater__item:focus-visible .cmp-ctafloater__icon {
+    background-color: hsla(0, 0%, 89%, 0.65);
+    box-shadow:
+      0 5px 14px rgb(0 0 0 / 18%),
+      inset 0 1px 2px rgb(255 255 255 / 24%);
+    transform: translateX(2px) scale(1.08);
+  }
+
+  .cmp-experiencefragment--header .cmp-ctafloater__item:focus-visible .cmp-ctafloater__icon img {
+    transform: rotate(-5deg) scale(1.1);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cmp-experiencefragment--header .cmp-ctafloater__item:hover .cmp-ctafloater__icon {
+    background-color: hsla(0, 0%, 89%, 0.65);
+    box-shadow:
+      0 5px 14px rgb(0 0 0 / 18%),
+      inset 0 1px 2px rgb(255 255 255 / 24%);
+    transform: translateX(2px) scale(1.08);
+  }
+
+  .cmp-experiencefragment--header .cmp-ctafloater__item:hover .cmp-ctafloater__icon img {
+    transform: rotate(-5deg) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmp-experiencefragment--header .cmp-ctafloater,
+  .cmp-experiencefragment--header .cmp-ctafloater__label,
+  .cmp-experiencefragment--header .cmp-ctafloater__icon,
+  .cmp-experiencefragment--header .cmp-ctafloater__icon img {
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .page:not([data-page-slug="public-ev-charging-in-india-charger-types-levels-locations"])
+    .root.container
+    .employee-bio {
+    scroll-behavior: auto;
+  }
+
+  .site-motion-reveal,
+  .root.container .site-motion-card,
+  .root.container :is(a, button, [role="button"]),
+  .cmp-experiencefragment--header .cmp-ctafloater__item,
+  .cmp-experiencefragment--header .cmp-ctafloater__label {
+    transition: none !important;
+  }
+
+  [data-site-motion-ready="true"] .site-motion-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+.cmp-experiencefragment--footer
+  .container.responsivegrid.sub-footer-wrapper:not(.mobile-only)
+  > .custom-container
+  > .cmp-custom-container
+  > .custom-Grid.grid-container.grid-col-3.sm-grid-col-1 {
+  grid-template-areas:
+    "links social"
+    "copyright copyright";
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: 12px;
+}
+
+.cmp-experiencefragment--footer
+  .container.responsivegrid.sub-footer-wrapper:not(.mobile-only)
+  > .custom-container
+  > .cmp-custom-container
+  > .custom-Grid.grid-container.grid-col-3.sm-grid-col-1
+  > .grid-item:first-child {
+  grid-area: copyright;
+  justify-self: center;
+  min-width: 0;
+  text-align: center;
+  width: 100%;
+}
+
+.cmp-experiencefragment--footer
+  .container.responsivegrid.sub-footer-wrapper:not(.mobile-only)
+  > .custom-container
+  > .cmp-custom-container
+  > .custom-Grid.grid-container.grid-col-3.sm-grid-col-1
+  > .grid-item:nth-child(2) {
+  grid-area: links;
+  min-width: 0;
+}
+
+.cmp-experiencefragment--footer
+  .container.responsivegrid.sub-footer-wrapper:not(.mobile-only)
+  > .custom-container
+  > .cmp-custom-container
+  > .custom-Grid.grid-container.grid-col-3.sm-grid-col-1
+  > .grid-item:nth-child(3) {
+  grid-area: social;
+  justify-self: end;
+}
+
+.cmp-experiencefragment--footer
+  .container.responsivegrid.sub-footer-wrapper:not(.mobile-only)
+  .copy-right {
+  float: none;
+  margin-inline: auto;
+  max-width: 100%;
+  width: max-content;
+}
+
+.cmp-experiencefragment--footer .sub-footer-wrapper:not(.mobile-only) .copy-right p {
+  font-size: clamp(0.625rem, 2.6vw, 0.75rem);
+  line-height: 1.5;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .cmp-experiencefragment--footer
+    .container.responsivegrid.sub-footer-wrapper:not(.mobile-only)
+    > .custom-container
+    > .cmp-custom-container
+    > .custom-Grid.grid-container.grid-col-3.sm-grid-col-1 {
+    grid-template-areas:
+      "links"
+      "social"
+      "copyright";
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cmp-experiencefragment--footer
+    .container.responsivegrid.sub-footer-wrapper:not(.mobile-only)
+    > .custom-container
+    > .cmp-custom-container
+    > .custom-Grid.grid-container.grid-col-3.sm-grid-col-1
+    > .grid-item:nth-child(3) {
+    justify-self: center;
+  }
+}
+
+.cmp-experiencefragment--header .cmp-ctafloater__item:hover,
+.cmp-experiencefragment--header .cmp-ctafloater__item:focus-visible {
+  background-color: rgb(5 37 35 / 30%);
+  border-radius: 6px;
+}
+
+.cmp-experiencefragment--header .cmp-ctafloater__item:hover .cmp-ctafloater__label,
+.cmp-experiencefragment--header .cmp-ctafloater__item:focus-visible .cmp-ctafloater__label {
+  color: #fff;
+}
+
+.cmp-experiencefragment--footer
+  .container.responsivegrid.sub-footer-wrapper:not(.mobile-only)
+  > .custom-container
+  > .cmp-custom-container
+  > .custom-Grid.grid-container.grid-col-3.sm-grid-col-1 {
+  grid-template-areas:
+    "links links links"
+    "copyright copyright social";
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cmp-experiencefragment--footer
+  .container.responsivegrid.sub-footer-wrapper:not(.mobile-only)
+  > .custom-container
+  > .cmp-custom-container
+  > .custom-Grid.grid-container.grid-col-3.sm-grid-col-1
+  > .grid-item:first-child {
+  justify-self: start;
+  text-align: left;
+}
+
+.cmp-experiencefragment--footer
+  .sub-footer-wrapper:not(.mobile-only)
+  .footer-sub-nav
+  .custom-Grid.grid-container.grid-col-4.sm-grid-col-1 {
+  align-items: center;
+  display: grid;
+  gap: clamp(8px, 2vw, 24px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+}
+
+.cmp-experiencefragment--footer
+  .sub-footer-wrapper:not(.mobile-only)
+  .footer-sub-nav
+  .custom-Grid.grid-container.grid-col-4.sm-grid-col-1
+  > .grid-item:first-child {
+  grid-column: 1 / -1;
+}
+
+.cmp-experiencefragment--footer
+  .sub-footer-wrapper:not(.mobile-only)
+  .footer-sub-nav
+  .custom-Grid.grid-container.grid-col-4.sm-grid-col-1
+  > .grid-item {
+  min-width: 0;
+  width: 100% !important;
+}
+
+.cmp-experiencefragment--footer
+  .sub-footer-wrapper:not(.mobile-only)
+  .footer-sub-nav
+  .custom-Grid.grid-container.grid-col-4.sm-grid-col-1
+  > .grid-item
+  .cmp-button {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: 40px;
+  text-align: center;
+  white-space: nowrap;
+  width: 100%;
+}
+
+@media (max-width: 991px) {
+  .cmp-experiencefragment--footer
+    .sub-footer-wrapper:not(.mobile-only)
+    .footer-sub-nav
+    .custom-Grid.grid-container.grid-col-4.sm-grid-col-1
+    > .grid-item:first-child {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .cmp-experiencefragment--footer
+    .container.responsivegrid.sub-footer-wrapper:not(.mobile-only)
+    > .custom-container
+    > .cmp-custom-container
+    > .custom-Grid.grid-container.grid-col-3.sm-grid-col-1
+    > .grid-item:first-child {
+    justify-self: center;
+    text-align: center;
+  }
+}
+
+.ez-confirmation-success[hidden] {
+  display: none !important;
+}
+
+.ez-confirmation-success.is-visible {
+  align-items: center;
+  animation: ez-confirmation-panel-in 500ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  background: radial-gradient(circle at 8% 0%, rgb(33 160 111 / 10%), transparent 45%), #f6fbf8;
+  border: 1px solid rgb(6 40 36 / 16%);
+  border-radius: 18px;
+  box-shadow:
+    0 18px 48px rgb(6 40 36 / 12%),
+    inset 0 1px 0 rgb(255 255 255 / 90%);
+  display: grid !important;
+  gap: clamp(16px, 3vw, 28px);
+  grid-template-columns: 132px minmax(0, 1fr);
+  margin: 24px auto 0;
+  max-width: 760px;
+  padding: clamp(20px, 4vw, 36px);
+}
+
+.ez-confirmation-success__animation {
+  align-items: center;
+  display: grid;
+  height: 124px;
+  justify-items: center;
+  perspective: 700px;
+  position: relative;
+  width: 124px;
+}
+
+.ez-confirmation-success__orb {
+  align-items: center;
+  animation: ez-confirmation-orb-in 850ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  background:
+    radial-gradient(circle at 32% 22%, rgb(255 255 255 / 48%), transparent 28%),
+    linear-gradient(145deg, #18a66a, #087c67 58%, #062824);
+  border: 1px solid rgb(255 255 255 / 75%);
+  border-radius: 50%;
+  box-shadow:
+    0 14px 26px rgb(6 40 36 / 28%),
+    inset 0 3px 8px rgb(255 255 255 / 35%),
+    inset 0 -7px 12px rgb(3 35 29 / 25%);
+  display: grid;
+  height: 88px;
+  justify-items: center;
+  transform-style: preserve-3d;
+  width: 88px;
+}
+
+.ez-confirmation-success__orb svg {
+  height: 52px;
+  overflow: visible;
+  transform: translateZ(12px);
+  width: 52px;
+}
+
+.ez-confirmation-success__orb path {
+  animation: ez-confirmation-check-draw 480ms 430ms ease-out both;
+  fill: none;
+  stroke: #fff;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 5;
+}
+
+.ez-confirmation-success__sparkle {
+  animation: ez-confirmation-sparkle 950ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  border-radius: 2px;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  height: 14px;
+  position: absolute;
+  width: 14px;
+}
+
+.ez-confirmation-success__sparkle:nth-child(1) {
+  animation-delay: 180ms;
+  background: #36b779;
+  left: 3px;
+  top: 24px;
+}
+
+.ez-confirmation-success__sparkle:nth-child(2) {
+  animation-delay: 260ms;
+  background: #f0c84b;
+  right: 7px;
+  top: 12px;
+}
+
+.ez-confirmation-success__sparkle:nth-child(3) {
+  animation-delay: 340ms;
+  background: #438ce0;
+  right: 0;
+  top: 68px;
+}
+
+.ez-confirmation-success__sparkle:nth-child(4) {
+  animation-delay: 420ms;
+  background: #eabf3d;
+  bottom: 3px;
+  left: 22px;
+}
+
+.ez-confirmation-success__sparkle:nth-child(5) {
+  animation-delay: 500ms;
+  background: #2fb978;
+  bottom: 18px;
+  right: 16px;
+}
+
+.ez-confirmation-success__content {
+  align-self: center;
+  min-width: 0;
+}
+
+.ez-confirmation-success__content h2 {
+  color: #062824;
+  font-size: clamp(1.2rem, 3vw, 1.65rem);
+  line-height: 1.25;
+  margin: 0 0 10px;
+}
+
+.ez-confirmation-success__content p {
+  color: #34554b;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.ez-confirmation-success__audio-button {
+  background: #062824;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  margin-top: 14px;
+  padding: 10px 16px;
+}
+
+.ez-confirmation-success__audio-button[hidden] {
+  display: none !important;
+}
+
+@keyframes ez-confirmation-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ez-confirmation-orb-in {
+  0% {
+    opacity: 0;
+    transform: perspective(700px) rotateX(68deg) scale(0.12);
+  }
+
+  58% {
+    opacity: 1;
+    transform: perspective(700px) rotateX(-13deg) scale(1.12);
+  }
+
+  78% {
+    transform: perspective(700px) rotateX(5deg) scale(0.96);
+  }
+
+  100% {
+    transform: perspective(700px) rotateX(0) scale(1);
+  }
+}
+
+@keyframes ez-confirmation-check-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ez-confirmation-sparkle {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, -20px) rotate(-35deg) scale(0.1);
+  }
+
+  42% {
+    opacity: 1;
+    transform: translate3d(0, -4px, 8px) rotate(25deg) scale(1.25);
+  }
+
+  100% {
+    opacity: 0.86;
+    transform: translate3d(0, 0, 0) rotate(0) scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .ez-confirmation-success.is-visible {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ez-confirmation-success.is-visible,
+  .ez-confirmation-success__orb,
+  .ez-confirmation-success__orb path,
+  .ez-confirmation-success__sparkle {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
