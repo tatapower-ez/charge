@@ -41,7 +41,13 @@ if (existsSync(publicSourceDir)) {
 const port = 41739;
 const server = spawn(process.execPath, [serverEntry], {
   cwd: projectRoot,
-  env: { ...buildEnvironment, PORT: String(port), HOST: "127.0.0.1", NITRO_PORT: String(port), NITRO_HOST: "127.0.0.1" },
+  env: {
+    ...buildEnvironment,
+    PORT: String(port),
+    HOST: "127.0.0.1",
+    NITRO_PORT: String(port),
+    NITRO_HOST: "127.0.0.1",
+  },
   stdio: "pipe",
 });
 
@@ -56,22 +62,52 @@ const waitForServer = async () => {
   throw new Error("Timed out waiting for built Nitro server.");
 };
 
+const discoveredRoutes = new Set([
+  "/",
+  "/ev-charger-enquiry-form/",
+  "/trip-planner/",
+  "/service/",
+  "/contact-us/",
+  "/ev-mitra/",
+  "/ev-charging/",
+  "/ez-charge-tab/",
+  "/blog/",
+]);
+
+const extractLinks = (html) => {
+  const regex = /href=["'](\/[^"'#?]+)["']/gi;
+  let match;
+  while ((match = regex.exec(html)) !== null) {
+    let href = match[1];
+    if (href.startsWith(`${basePath}/`)) href = href.slice(basePath.length);
+    if (!href.startsWith("/") || href.startsWith("//")) continue;
+    if (/\.(js|css|png|jpg|jpeg|webp|svg|ico|json|xml|txt|woff2?|ttf|pdf)$/i.test(href)) continue;
+    discoveredRoutes.add(href.endsWith("/") ? href : `${href}/`);
+  }
+};
+
 try {
   await waitForServer();
-  const routes = ["/", "/ev-charger-enquiry-form/", "/trip-planner/", "/service/", "/contact-us/"];
-  for (const route of routes) {
-    let res = await fetch(`http://127.0.0.1:${port}${basePath}${route}`);
-    if (!res.ok && route !== "/") {
-      res = await fetch(`http://127.0.0.1:${port}${basePath}/`);
+  const rendered = new Set();
+  while (rendered.size < discoveredRoutes.size) {
+    for (const route of Array.from(discoveredRoutes)) {
+      if (rendered.has(route)) continue;
+      rendered.add(route);
+      let res = await fetch(`http://127.0.0.1:${port}${basePath}${route}`);
+      if (!res.ok && route !== "/") {
+        res = await fetch(`http://127.0.0.1:${port}${basePath}/`);
+      }
+      const html = await res.text();
+      extractLinks(html);
+      const targetFile =
+        route === "/"
+          ? path.join(publicDir, "index.html")
+          : path.join(publicDir, route.replace(/^\/|\/$/g, ""), "index.html");
+      await mkdir(path.dirname(targetFile), { recursive: true });
+      await writeFile(targetFile, html, "utf8");
     }
-    const html = await res.text();
-    const targetFile =
-      route === "/"
-        ? path.join(publicDir, "index.html")
-        : path.join(publicDir, route.replace(/^\/|\/$/g, ""), "index.html");
-    await mkdir(path.dirname(targetFile), { recursive: true });
-    await writeFile(targetFile, html, "utf8");
   }
+  console.log(`Prerendered ${rendered.size} routes:`, Array.from(rendered));
 } finally {
   server.kill("SIGTERM");
 }
@@ -91,8 +127,12 @@ const rewriteMarkup = (content) =>
       (_match, attribute, value) => `${attribute}${prefixPath(value)}`,
     )
     .replace(
-      /url\((["']?)(\/[^)"']*)\1\)/gi,
+      /url\((["']?|&quot;|&#39;|&#x27;)(\/[^)"'&]*)\1\)/gi,
       (_match, quote, value) => `url(${quote}${prefixPath(value)}${quote})`,
+    )
+    .replace(
+      /(["'])(\/(?:site-assets|assets|images|img|media)\/[^"']+)\1/gi,
+      (_match, quote, value) => `${quote}${prefixPath(value)}${quote}`,
     );
 
 const visitOutput = async (directory) => {
@@ -104,7 +144,7 @@ const visitOutput = async (directory) => {
       continue;
     }
     const extension = path.extname(entry.name).toLowerCase();
-    if (![".html", ".css", ".svg"].includes(extension)) continue;
+    if (![".html", ".css", ".svg", ".js"].includes(extension)) continue;
     const contents = await readFile(filePath, "utf8");
     const rewritten = rewriteMarkup(contents);
     if (rewritten !== contents) await writeFile(filePath, rewritten);
@@ -115,6 +155,14 @@ await visitOutput(publicDir);
 
 const indexFile = path.join(publicDir, "index.html");
 await cp(indexFile, path.join(publicDir, "404.html"), { force: true });
+
+const urlsXml = Array.from(discoveredRoutes)
+  .map((r) => `  <url>\n    <loc>${siteUrl}${r}</loc>\n  </url>`)
+  .join("\n");
+await writeFile(
+  path.join(publicDir, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlsXml}\n</urlset>\n`,
+);
 
 await writeFile(
   path.join(publicDir, "robots.txt"),
