@@ -62,6 +62,16 @@ const waitForServer = async () => {
   throw new Error("Timed out waiting for built Nitro server.");
 };
 
+const normalizeRoute = (raw) => {
+  let clean = raw.split("#")[0].split("?")[0];
+  if (clean === basePath) clean = "/";
+  else if (clean.startsWith(`${basePath}/`)) clean = clean.slice(basePath.length);
+  clean = clean.replace(/\/index\.html$/i, "/");
+  if (!clean.startsWith("/") || clean.startsWith("//")) return null;
+  if (/\.(html|js|css|png|jpg|jpeg|webp|svg|ico|json|xml|txt|woff2?|ttf|pdf)$/i.test(clean)) return null;
+  return clean.endsWith("/") ? clean : `${clean}/`;
+};
+
 const discoveredRoutes = new Set([
   "/",
   "/ev-charger-enquiry-form/",
@@ -78,11 +88,8 @@ const extractLinks = (html) => {
   const regex = /href=["'](\/[^"'#?]+)["']/gi;
   let match;
   while ((match = regex.exec(html)) !== null) {
-    let href = match[1];
-    if (href.startsWith(`${basePath}/`)) href = href.slice(basePath.length);
-    if (!href.startsWith("/") || href.startsWith("//")) continue;
-    if (/\.(js|css|png|jpg|jpeg|webp|svg|ico|json|xml|txt|woff2?|ttf|pdf)$/i.test(href)) continue;
-    discoveredRoutes.add(href.endsWith("/") ? href : `${href}/`);
+    const normalized = normalizeRoute(match[1]);
+    if (normalized) discoveredRoutes.add(normalized);
   }
 };
 
