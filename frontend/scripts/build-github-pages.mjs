@@ -1,4 +1,4 @@
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { cp, mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -8,6 +8,7 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 const publicSourceDir = path.join(projectRoot, "public");
 const outputDir = path.join(projectRoot, ".output");
 const publicDir = path.join(outputDir, "public");
+const serverEntry = path.join(outputDir, "server", "index.mjs");
 const basePath = "/charge";
 const siteUrl = (process.env["VITE_SITE_URL"] ?? "https://tatapower-ez.github.io/charge").replace(
   /\/+$/,
@@ -32,8 +33,47 @@ const build = spawnSync(npmCommand, ["run", "build"], {
 if (build.error) throw build.error;
 if (build.status !== 0) process.exit(build.status ?? 1);
 
+await mkdir(publicDir, { recursive: true });
 if (existsSync(publicSourceDir)) {
   await cp(publicSourceDir, publicDir, { recursive: true, force: true });
+}
+
+const port = 41739;
+const server = spawn(process.execPath, [serverEntry], {
+  cwd: projectRoot,
+  env: { ...buildEnvironment, PORT: String(port), HOST: "127.0.0.1", NITRO_PORT: String(port), NITRO_HOST: "127.0.0.1" },
+  stdio: "pipe",
+});
+
+const waitForServer = async () => {
+  for (let i = 0; i < 60; i++) {
+    try {
+      const res = await fetch(`http://127.0.0.1:${port}${basePath}/`);
+      if (res.status < 500) return;
+    } catch {}
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  throw new Error("Timed out waiting for built Nitro server.");
+};
+
+try {
+  await waitForServer();
+  const routes = ["/", "/ev-charger-enquiry-form/", "/trip-planner/", "/service/", "/contact-us/"];
+  for (const route of routes) {
+    let res = await fetch(`http://127.0.0.1:${port}${basePath}${route}`);
+    if (!res.ok && route !== "/") {
+      res = await fetch(`http://127.0.0.1:${port}${basePath}/`);
+    }
+    const html = await res.text();
+    const targetFile =
+      route === "/"
+        ? path.join(publicDir, "index.html")
+        : path.join(publicDir, route.replace(/^\/|\/$/g, ""), "index.html");
+    await mkdir(path.dirname(targetFile), { recursive: true });
+    await writeFile(targetFile, html, "utf8");
+  }
+} finally {
+  server.kill("SIGTERM");
 }
 
 const prefixPath = (value) =>
@@ -63,7 +103,6 @@ const visitOutput = async (directory) => {
       await visitOutput(filePath);
       continue;
     }
-
     const extension = path.extname(entry.name).toLowerCase();
     if (![".html", ".css", ".svg"].includes(extension)) continue;
     const contents = await readFile(filePath, "utf8");
@@ -75,26 +114,7 @@ const visitOutput = async (directory) => {
 await visitOutput(publicDir);
 
 const indexFile = path.join(publicDir, "index.html");
-const notFoundFile = path.join(publicDir, "404.html");
-if (existsSync(indexFile)) {
-  await cp(indexFile, notFoundFile, { force: true });
-  const enquiryDir = path.join(publicDir, "ev-charger-enquiry-form");
-  const enquiryIndex = path.join(enquiryDir, "index.html");
-  if (!existsSync(enquiryIndex)) {
-    await mkdir(enquiryDir, { recursive: true });
-    await cp(indexFile, enquiryIndex, { force: true });
-  }
-}
-
-const sitemapPath = path.join(publicDir, "sitemap.xml");
-if (existsSync(sitemapPath)) {
-  const sitemap = await readFile(sitemapPath, "utf8");
-  const enquiryUrl = `${siteUrl}/ev-charger-enquiry-form/`;
-  if (!sitemap.includes(enquiryUrl)) {
-    const staticPage = `  <url>\n    <loc>${enquiryUrl}</loc>\n  </url>\n`;
-    await writeFile(sitemapPath, sitemap.replace("</urlset>", `${staticPage}</urlset>`));
-  }
-}
+await cp(indexFile, path.join(publicDir, "404.html"), { force: true });
 
 await writeFile(
   path.join(publicDir, "robots.txt"),

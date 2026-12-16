@@ -5,9 +5,9 @@ const siteUrl = process.env["VITE_SITE_URL"] ?? "https://tatapower-ez.github.io/
 
 export default defineConfig({
   vite: { base: isGitHubPagesBuild ? "/charge/" : "/" },
-  nitro: { preset: isGitHubPagesBuild ? "static" : "node-server" },
+  nitro: { preset: "node-server" },
   tanstackStart: {
-    prerender: isGitHubPagesBuild ? { enabled: true, crawlLinks: true } : undefined,
+    prerender: undefined,
     sitemap: { host: siteUrl },
   },
 });
