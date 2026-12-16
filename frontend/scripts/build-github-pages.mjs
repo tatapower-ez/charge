@@ -1,5 +1,5 @@
 import { spawn, spawnSync } from "node:child_process";
-import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { cp, mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -106,21 +106,11 @@ try {
       }
       const html = await res.text();
       extractLinks(html);
-      const cleanSlug = route
-        .replace(/^\/+|\/+$/g, "")
-        .replace(/\/?index\.html$/i, "");
-      const targetFile = cleanSlug
-        ? path.join(publicDir, cleanSlug, "index.html")
-        : path.join(publicDir, "index.html");
-      const targetDir = path.dirname(targetFile);
-      if (existsSync(targetDir)) {
-        const st = await stat(targetDir);
-        if (!st.isDirectory()) {
-          await rm(targetDir, { recursive: true, force: true });
-        }
-      }
-      await mkdir(targetDir, { recursive: true });
-      await rm(targetFile, { recursive: true, force: true });
+      const targetFile =
+        route === "/"
+          ? path.join(publicDir, "index.html")
+          : path.join(publicDir, route.replace(/^\/|\/$/g, ""), "index.html");
+      await mkdir(path.dirname(targetFile), { recursive: true });
       await writeFile(targetFile, html, "utf8");
     }
   }
@@ -129,16 +119,29 @@ try {
   server.kill("SIGTERM");
 }
 
-const prefixPath = (value) =>
-  value.startsWith("/") &&
-  !value.startsWith("//") &&
-  value !== basePath &&
-  !value.startsWith(`${basePath}/`)
-    ? `${basePath}${value}`
-    : value;
+const prefixPath = (value) => {
+  if (value.startsWith("/etc.clientlibs/")) {
+    return `https://www.tatapower.com${value}`;
+  }
+  if (value.startsWith("/charge/etc.clientlibs/")) {
+    return `https://www.tatapower.com${value.slice("/charge".length)}`;
+  }
+  const prefixed =
+    value.startsWith("/") &&
+    !value.startsWith("//") &&
+    value !== basePath &&
+    !value.startsWith(`${basePath}/`)
+      ? `${basePath}${value}`
+      : value;
+  return prefixed.replace(/^(\/charge\/[^"'#?]+)\/index\.html([#?].*)?$/i, "$1/$2");
+};
 
 const rewriteMarkup = (content) =>
   content
+    .replace(
+      /(?:\.\.\/)+etc\.clientlibs\//gi,
+      "https://www.tatapower.com/etc.clientlibs/",
+    )
     .replace(
       /(\b(?:href|src|action|poster|content|data-src|data-cmp-filereference|data-background-image-desktop|data-background-image-mobile)\s*=\s*["'])(\/[^"']*)/gi,
       (_match, attribute, value) => `${attribute}${prefixPath(value)}`,
