@@ -106,14 +106,18 @@ try {
       }
       const html = await res.text();
       extractLinks(html);
-      const targetFile =
-        route === "/"
-          ? path.join(publicDir, "index.html")
-          : path.join(publicDir, route.replace(/^\/|\/$/g, ""), "index.html");
+      const cleanSlug = route
+        .replace(/^\/+|\/+$/g, "")
+        .replace(/\/?index\.html$/i, "");
+      const targetFile = cleanSlug
+        ? path.join(publicDir, cleanSlug, "index.html")
+        : path.join(publicDir, "index.html");
       const targetDir = path.dirname(targetFile);
       if (existsSync(targetDir)) {
         const st = await stat(targetDir);
-        if (!st.isDirectory()) await rm(targetDir, { recursive: true, force: true });
+        if (!st.isDirectory()) {
+          await rm(targetDir, { recursive: true, force: true });
+        }
       }
       await mkdir(targetDir, { recursive: true });
       await rm(targetFile, { recursive: true, force: true });
