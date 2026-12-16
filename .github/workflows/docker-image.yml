@@ -1,0 +1,35 @@
+name: Docker Image CI
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker image
+        run: |
+          DOCKERFILE_PATH=""
+          for candidate in Dockerfile frontend/Dockerfile backend/Dockerfile; do
+            if [ -f "$candidate" ]; then
+              DOCKERFILE_PATH="$candidate"
+              break
+            fi
+          done
+
+          if [ -z "$DOCKERFILE_PATH" ]; then
+            echo "No Dockerfile found in repository."
+            exit 1
+          fi
+
+          CONTEXT_DIR="$(dirname "$DOCKERFILE_PATH")"
+          echo "Building using $DOCKERFILE_PATH with context $CONTEXT_DIR"
+          docker build -f "$DOCKERFILE_PATH" -t ev-iap-system:ci "$CONTEXT_DIR"
