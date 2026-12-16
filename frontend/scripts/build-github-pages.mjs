@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { cp, existsSync, readdir, readFile, stat, writeFile } from "node:fs/promises";
+import { cp, existsSync, mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -75,8 +75,14 @@ await visitOutput(publicDir);
 
 const indexFile = path.join(publicDir, "index.html");
 const notFoundFile = path.join(publicDir, "404.html");
-if (existsSync(indexFile) && !existsSync(notFoundFile)) {
-  await cp(indexFile, notFoundFile);
+if (existsSync(indexFile)) {
+  await cp(indexFile, notFoundFile, { force: true });
+  const enquiryDir = path.join(publicDir, "ev-charger-enquiry-form");
+  const enquiryIndex = path.join(enquiryDir, "index.html");
+  if (!existsSync(enquiryIndex)) {
+    await mkdir(enquiryDir, { recursive: true });
+    await cp(indexFile, enquiryIndex, { force: true });
+  }
 }
 
 const sitemapPath = path.join(publicDir, "sitemap.xml");
