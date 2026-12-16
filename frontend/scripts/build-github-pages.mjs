@@ -116,6 +116,7 @@ try {
         if (!st.isDirectory()) await rm(targetDir, { recursive: true, force: true });
       }
       await mkdir(targetDir, { recursive: true });
+      await rm(targetFile, { recursive: true, force: true });
       await writeFile(targetFile, html, "utf8");
     }
   }
