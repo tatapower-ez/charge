@@ -1,5 +1,5 @@
 import { spawn, spawnSync } from "node:child_process";
-import { cp, mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
+import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -110,7 +110,12 @@ try {
         route === "/"
           ? path.join(publicDir, "index.html")
           : path.join(publicDir, route.replace(/^\/|\/$/g, ""), "index.html");
-      await mkdir(path.dirname(targetFile), { recursive: true });
+      const targetDir = path.dirname(targetFile);
+      if (existsSync(targetDir)) {
+        const st = await stat(targetDir);
+        if (!st.isDirectory()) await rm(targetDir, { recursive: true, force: true });
+      }
+      await mkdir(targetDir, { recursive: true });
       await writeFile(targetFile, html, "utf8");
     }
   }
