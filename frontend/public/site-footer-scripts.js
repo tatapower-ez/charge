@@ -50,6 +50,24 @@
     return 'contact_tab';
   }
 
+  function findFormLayout(form) {
+    var localLayout = form.querySelector('input[name="formLayout"]');
+    if (localLayout && localLayout.value) return localLayout.value.trim();
+
+    var container = form.closest('.dynamicContactUs, .cmp-container, [role="tabpanel"], .cmp-tabs__tabpanel');
+    if (container) {
+      var cLayout = container.querySelector('input[name="formLayout"]');
+      if (cLayout && cLayout.value) return cLayout.value.trim();
+    }
+
+    var activePanel = document.querySelector('#tabs-0c9e2035e5 .cmp-tabs__tabpanel--active, #tabs-0c9e2035e5 [role="tabpanel"]:not([hidden])');
+    if (activePanel && activePanel.contains(form)) {
+      var pLayout = activePanel.querySelector('input[name="formLayout"]');
+      if (pLayout && pLayout.value) return pLayout.value.trim();
+    }
+    return '';
+  }
+
   function collectFormFields(form) {
     var fields = {};
     new FormData(form).forEach(function (val, key) {
@@ -90,14 +108,18 @@
 
     enableTabForm(form);
     var tabLabel = getTabLabel(form);
-    var layoutInput = form.querySelector('input[name="formLayout"]');
-    var formType = (layoutInput && layoutInput.value)
-      ? layoutInput.value
-      : ('tab_' + tabLabel.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''));
+    var layoutVal = findFormLayout(form);
+    var slugType = 'tab_' + tabLabel.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+    var formType = (layoutVal && /^[A-Za-z0-9_-]{1,100}$/.test(layoutVal))
+      ? (slugType + '_' + layoutVal).slice(0, 100)
+      : slugType;
 
     var fields = collectFormFields(form);
     if (!fields.tab_name) {
       fields.tab_name = tabLabel;
+    }
+    if (layoutVal) {
+      fields.formLayout = layoutVal;
     }
 
     var apiUrl = window.EZ_CONTACT_API_URL || 'https://tata.powerez.in/api/contact.php';

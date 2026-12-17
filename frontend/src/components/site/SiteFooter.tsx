@@ -20,7 +20,21 @@ export function SiteFooter() {
     };
 
     button.addEventListener("click", toggleList);
-    return () => button.removeEventListener("click", toggleList);
+    
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const base = "/charge";
+    const ensureScript = (src: string) => {
+      if (document.querySelector(`script[src="${src}"]`)) return;
+      const s = document.createElement("script");
+      s.src = src;
+      s.defer = true;
+      document.body.appendChild(s);
+    };
+    ensureScript(`${base}/site-footer-scripts.js`);
+  }, []);
+
+  return () => button.removeEventListener("click", toggleList);
   }, []);
 
   return (
