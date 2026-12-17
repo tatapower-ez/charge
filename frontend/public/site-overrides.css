@@ -2477,3 +2477,49 @@ footer [class*="relatedWebsite"] a:hover {
   width: auto !important;
   max-width: none !important;
 }
+
+
+/* Keep existing floating CTA motion, hide smoothly while scrolling, show after scroll stops */
+.cmp-experiencefragment--header .cmp-ctafloater.ez-scroll-hidden,
+.cmp-experiencefragment--header .cmp-ctafloater.is-scrolling,
+.header-visible .cmp-ctafloater.ez-scroll-hidden,
+.header-hidden .cmp-ctafloater.ez-scroll-hidden,
+.cmp-ctafloater.ez-scroll-hidden,
+.floating-widget.ez-scroll-hidden,
+.floating-actions.ez-scroll-hidden,
+.sticky-cta.ez-scroll-hidden,
+.cmp-floating-widget.ez-scroll-hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translate(120%, -50%) !important;
+}
+
+/* Place copyright below social media links across desktop, tablet, and mobile */
+.cmp-experiencefragment--footer
+  .container.responsivegrid.sub-footer-wrapper:not(.mobile-only)
+  > .custom-container
+  > .cmp-custom-container
+  > .custom-Grid.grid-container.grid-col-3.sm-grid-col-1 {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 16px !important;
+}
+
+.cmp-experiencefragment--footer .socialnetworklinks,
+.cmp-experiencefragment--footer .footer__sns,
+.cmp-experiencefragment--footer [class*="social"] {
+  order: 1 !important;
+  display: flex !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  width: 100% !important;
+}
+
+.cmp-experiencefragment--footer .copy-right,
+.cmp-experiencefragment--footer #text-049609cf80,
+.cmp-experiencefragment--footer #text-f9b0962317 {
+  order: 2 !important;
+  width: 100% !important;
+  text-align: center !important;
+}

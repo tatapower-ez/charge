@@ -96,3 +96,39 @@
     });
   });
 })();
+
+
+(function () {
+  if (window.__ezCtaFloaterScrollBound) return;
+  window.__ezCtaFloaterScrollBound = true;
+
+  var scrollTimer = null;
+  var selector = ".cmp-ctafloater, .floating-widget, .floating-actions, .sticky-cta, .cmp-floating-widget";
+
+  function setScrollingState(scrolling) {
+    var nodes = document.querySelectorAll(selector);
+    nodes.forEach(function (el) {
+      if (scrolling) {
+        el.classList.add("ez-scroll-hidden");
+        el.classList.add("is-scrolling");
+      } else {
+        el.classList.remove("ez-scroll-hidden");
+        el.classList.remove("is-scrolling");
+      }
+    });
+  }
+
+  function onScroll() {
+    setScrollingState(true);
+    if (scrollTimer !== null) {
+      window.clearTimeout(scrollTimer);
+    }
+    scrollTimer = window.setTimeout(function () {
+      setScrollingState(false);
+    }, 220);
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("wheel", onScroll, { passive: true });
+  window.addEventListener("touchmove", onScroll, { passive: true });
+})();
