@@ -35,10 +35,14 @@
       var labelledBy = panel.getAttribute('aria-labelledby');
       if (labelledBy) {
         var tabEl = document.getElementById(labelledBy);
-        if (tabEl && tabEl.textContent) {
-          var txt = tabEl.textContent.trim();
-          if (txt) return txt;
+        if (tabEl && tabEl.textContent && tabEl.textContent.trim()) {
+          return tabEl.textContent.trim();
         }
+      }
+      var dataLayer = panel.getAttribute('data-cmp-data-layer');
+      if (dataLayer) {
+        var m = dataLayer.match(/"dc:title"\s*:\s*"([^"]+)"/);
+        if (m && m[1]) return m[1].trim();
       }
       var rawId = panel.getAttribute('data-id') || panel.id || '';
       if (rawId) return rawId.replace(/-tabpanel-\d+$/i, '').replace(/[-_]+/g, ' ').trim();
@@ -54,21 +58,19 @@
       }
     });
 
-    if (Object.keys(fields).length === 0) {
-      var idx = 1;
-      form.querySelectorAll('input, select, textarea').forEach(function (el) {
-        var type = (el.getAttribute('type') || '').toLowerCase();
-        if (type === 'submit' || type === 'button' || type === 'reset' || type === 'hidden') return;
-        var key = el.getAttribute('name') || el.getAttribute('id') || el.getAttribute('aria-label') || el.getAttribute('placeholder') || ('field_' + idx);
-        key = String(key).trim().replace(/[^A-Za-z0-9_.-]+/g, '_').replace(/^[^A-Za-z]+/, 'f_').slice(0, 60);
-        if (!key) key = 'field_' + idx;
-        var val = (type === 'checkbox') ? (el.checked ? 'on' : '') : (el.value || '');
-        if (String(val).trim() !== '') {
-          fields[key] = String(val);
-        }
-        idx += 1;
-      });
-    }
+    var idx = 1;
+    form.querySelectorAll('input, select, textarea').forEach(function (el) {
+      var type = (el.getAttribute('type') || '').toLowerCase();
+      if (type === 'submit' || type === 'button' || type === 'reset' || type === 'hidden') return;
+      var rawKey = el.getAttribute('name') || el.getAttribute('id') || el.getAttribute('aria-label') || el.getAttribute('placeholder') || ('field_' + idx);
+      var key = String(rawKey).trim().replace(/[^A-Za-z0-9_.-]+/g, '_').replace(/^[^A-Za-z]+/, 'f_').slice(0, 60);
+      if (!key) key = 'field_' + idx;
+      var val = (type === 'checkbox') ? (el.checked ? 'on' : '') : (el.value || '');
+      if (String(val).trim() !== '' && !(key in fields)) {
+        fields[key] = String(val);
+      }
+      idx += 1;
+    });
     return fields;
   }
 
@@ -78,22 +80,13 @@
     });
   }
 
-  function activateAllTabForms() {
-    var tabRoot = document.querySelector('#tabs-0c9e2035e5');
-    var scope = tabRoot || document;
-    scope.querySelectorAll('form').forEach(enableTabForm);
-  }
-
-  function handleTabSubmit(e) {
-    var form = e.target && e.target.closest ? e.target.closest('form') : null;
+  function submitTabForm(form, e) {
     if (!form) return;
     var tabRoot = document.querySelector('#tabs-0c9e2035e5');
     if (tabRoot && !tabRoot.contains(form)) return;
 
-    e.preventDefault();
-    if (typeof e.stopImmediatePropagation === 'function') {
-      e.stopImmediatePropagation();
-    }
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    if (e && typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
 
     enableTabForm(form);
     var tabLabel = getTabLabel(form);
@@ -132,14 +125,34 @@
       });
   }
 
+  function bindTabForms() {
+    var tabRoot = document.querySelector('#tabs-0c9e2035e5');
+    var scope = tabRoot || document;
+    scope.querySelectorAll('form').forEach(function (form) {
+      enableTabForm(form);
+      if (!form.dataset.ezFormBound) {
+        form.dataset.ezFormBound = '1';
+        form.addEventListener('submit', function (e) {
+          submitTabForm(form, e);
+        }, true);
+      }
+      form.querySelectorAll('button[type="submit"], input[type="submit"], button:not([type])').forEach(function (btn) {
+        if (!btn.dataset.ezBtnBound) {
+          btn.dataset.ezBtnBound = '1';
+          btn.addEventListener('click', function (e) {
+            submitTabForm(form, e);
+          }, true);
+        }
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
-    activateAllTabForms();
+    bindTabForms();
     document.querySelectorAll('[role="tab"], .cmp-tabs__tab').forEach(function (tab) {
       tab.addEventListener('click', function () {
-        setTimeout(activateAllTabForms, 120);
+        setTimeout(bindTabForms, 150);
       });
     });
   });
-
-  document.addEventListener('submit', handleTabSubmit, true);
 })();
