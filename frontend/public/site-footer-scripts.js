@@ -29,66 +29,102 @@
   document.addEventListener('wheel', onAnyScroll, { passive: true, capture: true });
   document.addEventListener('touchmove', onAnyScroll, { passive: true, capture: true });
 
-  function getTabLabel(form) {
+  function getTabInfo(form) {
     var panel = form.closest('[role="tabpanel"], .cmp-tabs__tabpanel');
+    var rawLabel = '';
     if (panel) {
       var labelledBy = panel.getAttribute('aria-labelledby');
       if (labelledBy) {
         var tabEl = document.getElementById(labelledBy);
         if (tabEl && tabEl.textContent && tabEl.textContent.trim()) {
-          return tabEl.textContent.trim();
+          rawLabel = tabEl.textContent.trim();
         }
       }
-      var dataLayer = panel.getAttribute('data-cmp-data-layer');
-      if (dataLayer) {
-        var m = dataLayer.match(/"dc:title"\s*:\s*"([^"]+)"/);
-        if (m && m[1]) return m[1].trim();
+      if (!rawLabel) {
+        var dataLayer = panel.getAttribute('data-cmp-data-layer');
+        if (dataLayer) {
+          var m = dataLayer.match(/"dc:title"\s*:\s*"([^"]+)"/);
+          if (m && m[1]) rawLabel = m[1].trim();
+        }
       }
-      var rawId = panel.getAttribute('data-id') || panel.id || '';
-      if (rawId) return rawId.replace(/-tabpanel-\d+$/i, '').replace(/[-_]+/g, ' ').trim();
+      if (!rawLabel) {
+        var rawId = panel.getAttribute('data-id') || panel.id || '';
+        rawLabel = rawId.replace(/-tabpanel-\d+$/i, '').replace(/[-_]+/g, ' ').trim();
+      }
     }
-    return 'contact_tab';
+    if (!rawLabel) rawLabel = 'contact_tab';
+    var slug = rawLabel.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'contact_tab';
+    return {
+      label: rawLabel,
+      slug: slug,
+      formType: ('tab_' + slug).slice(0, 100)
+    };
   }
 
   function findFormLayout(form) {
     var localLayout = form.querySelector('input[name="formLayout"]');
     if (localLayout && localLayout.value) return localLayout.value.trim();
-
     var container = form.closest('.dynamicContactUs, .cmp-container, [role="tabpanel"], .cmp-tabs__tabpanel');
     if (container) {
       var cLayout = container.querySelector('input[name="formLayout"]');
       if (cLayout && cLayout.value) return cLayout.value.trim();
     }
-
-    var activePanel = document.querySelector('#tabs-0c9e2035e5 .cmp-tabs__tabpanel--active, #tabs-0c9e2035e5 [role="tabpanel"]:not([hidden])');
-    if (activePanel && activePanel.contains(form)) {
-      var pLayout = activePanel.querySelector('input[name="formLayout"]');
-      if (pLayout && pLayout.value) return pLayout.value.trim();
-    }
     return '';
   }
 
-  function collectFormFields(form) {
+  function sanitizeKey(raw, fallback) {
+    var key = String(raw || '').trim()
+      .replace(/[^A-Za-z0-9_.-]+/g, '_')
+      .replace(/^[^A-Za-z]+/, '')
+      .slice(0, 60);
+    return key || fallback;
+  }
+
+  function collectAllFields(form) {
     var fields = {};
-    new FormData(form).forEach(function (val, key) {
-      if (typeof val === 'string' && key) {
-        fields[key] = val;
+    var idx = 1;
+
+    // Also include hidden formLayout near form if present
+    var layoutVal = findFormLayout(form);
+    if (layoutVal) {
+      fields.formLayout = layoutVal;
+    }
+
+    form.querySelectorAll('input, select, textarea').forEach(function (el) {
+      var tag = el.tagName.toLowerCase();
+      var type = (el.getAttribute('type') || '').toLowerCase();
+      if (type === 'submit' || type === 'button' || type === 'reset') return;
+
+      var rawKey = el.getAttribute('name') || el.getAttribute('data-id') || el.getAttribute('id') || el.getAttribute('aria-label') || el.getAttribute('placeholder') || ('field_' + idx);
+      var key = sanitizeKey(rawKey, 'field_' + idx);
+      idx += 1;
+
+      if (type === 'radio') {
+        if (el.checked && String(el.value || '').trim() !== '') {
+          fields[key] = String(el.value).trim();
+        }
+        return;
+      }
+
+      if (type === 'checkbox') {
+        if (el.checked) {
+          fields[key] = (el.value && el.value !== 'on') ? String(el.value).trim() : 'on';
+        }
+        return;
+      }
+
+      var val = el.value;
+      if (typeof val === 'string' && val.trim() !== '') {
+        if (!(key in fields) || type !== 'hidden') {
+          fields[key] = val.trim();
+        }
       }
     });
 
-    var idx = 1;
-    form.querySelectorAll('input, select, textarea').forEach(function (el) {
-      var type = (el.getAttribute('type') || '').toLowerCase();
-      if (type === 'submit' || type === 'button' || type === 'reset' || type === 'hidden') return;
-      var rawKey = el.getAttribute('name') || el.getAttribute('id') || el.getAttribute('aria-label') || el.getAttribute('placeholder') || ('field_' + idx);
-      var key = String(rawKey).trim().replace(/[^A-Za-z0-9_.-]+/g, '_').replace(/^[^A-Za-z]+/, 'f_').slice(0, 60);
-      if (!key) key = 'field_' + idx;
-      var val = (type === 'checkbox') ? (el.checked ? 'on' : '') : (el.value || '');
-      if (String(val).trim() !== '' && !(key in fields)) {
-        fields[key] = String(val);
-      }
-      idx += 1;
-    });
+    if (!fields.fullName && (fields.fName || fields.lName)) {
+      fields.fullName = [fields.fName || '', fields.lName || ''].join(' ').trim();
+    }
+
     return fields;
   }
 
@@ -107,26 +143,17 @@
     if (e && typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
 
     enableTabForm(form);
-    var tabLabel = getTabLabel(form);
-    var layoutVal = findFormLayout(form);
-    var slugType = 'tab_' + tabLabel.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
-    var formType = (layoutVal && /^[A-Za-z0-9_-]{1,100}$/.test(layoutVal))
-      ? (slugType + '_' + layoutVal).slice(0, 100)
-      : slugType;
-
-    var fields = collectFormFields(form);
+    var tabInfo = getTabInfo(form);
+    var fields = collectAllFields(form);
     if (!fields.tab_name) {
-      fields.tab_name = tabLabel;
-    }
-    if (layoutVal) {
-      fields.formLayout = layoutVal;
+      fields.tab_name = tabInfo.label;
     }
 
     var apiUrl = window.EZ_CONTACT_API_URL || 'https://tata.powerez.in/api/contact.php';
     fetch(apiUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ formType: formType, fields: fields })
+      body: JSON.stringify({ formType: tabInfo.formType, fields: fields })
     })
       .then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (data) {
