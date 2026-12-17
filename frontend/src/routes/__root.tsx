@@ -122,6 +122,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "icon", href: sitePath("/favicon-96.png"), type: "image/png", sizes: "96x96" },
       { rel: "icon", href: sitePath("/favicon.png"), type: "image/png", sizes: "16x16" },
+      { rel: "stylesheet", href: sitePath("/site-overrides.css") },
     ],
   }),
   shellComponent: RootShell,
@@ -142,6 +143,7 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        <script src={sitePath("/site-footer-scripts.js")} defer />
         <Scripts />
       </body>
     </html>
