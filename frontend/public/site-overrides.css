@@ -2424,3 +2424,56 @@ footer [class*="relatedWebsite"] a:hover {
   color: #111111 !important;
   stroke: #111111 !important;
 }
+
+/* Keep social media links above copyright in footer */
+.cmp-experiencefragment--footer .socialnetworklinks,
+.cmp-experiencefragment--footer .footer__sns {
+  order: 1 !important;
+}
+
+.cmp-experiencefragment--footer .copy-right {
+  order: 2 !important;
+}
+
+/* Exact floating CTA colors, no hover background expansion, and smooth scroll hide/show */
+.cmp-ctafloater,
+.cmp-ctafloater__list,
+.cmp-ctafloater__item,
+.floating-widget,
+.floating-actions,
+.sticky-cta,
+.cmp-floating-widget {
+  transition: transform 0.3s ease, opacity 0.3s ease !important;
+}
+
+.cmp-ctafloater.ez-scroll-hidden,
+.cmp-ctafloater__item.ez-scroll-hidden,
+.floating-widget.ez-scroll-hidden,
+.floating-actions.ez-scroll-hidden,
+.sticky-cta.ez-scroll-hidden,
+.cmp-floating-widget.ez-scroll-hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateX(120%) !important;
+}
+
+.cmp-ctafloater__item,
+.floating-widget a,
+.floating-actions a,
+.cmp-floating-widget a {
+  color: #141617 !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.cmp-ctafloater__item:hover,
+.floating-widget a:hover,
+.floating-actions a:hover,
+.cmp-floating-widget a:hover {
+  color: #141617 !important;
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  background-image: none !important;
+  transform: none !important;
+  width: auto !important;
+  max-width: none !important;
+}

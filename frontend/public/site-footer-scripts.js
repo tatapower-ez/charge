@@ -35,3 +35,64 @@
     });
   });
 })();
+
+// Bind #tabs-0c9e2035e5 tabs (Solaroof, EZ Home, EZ Charge, Other Businesses) to submit JSON to contact API
+(function () {
+  function getTabSlug(form) {
+    const panel = form.closest('[role="tabpanel"], .cmp-tabs__tabpanel');
+    const rawId = panel?.getAttribute('data-id') || panel?.id || 'solaroof';
+    return rawId.replace(/-tabpanel-\d+$/i, '').toLowerCase();
+  }
+
+  function activateTabForms() {
+    const tabRoot = document.querySelector('#tabs-0c9e2035e5');
+    if (!tabRoot) return;
+    tabRoot.querySelectorAll('form').forEach(function (form) {
+      form.querySelectorAll('input, select, textarea, button').forEach(function (el) {
+        el.removeAttribute('disabled');
+      });
+      if (form.dataset.ezSubmitBound === '1') return;
+      form.dataset.ezSubmitBound = '1';
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const slug = getTabSlug(form);
+        const layoutInput = form.querySelector('input[name="formLayout"]');
+        const formType = (layoutInput && layoutInput.value) ? layoutInput.value : ('tab_' + slug.replace(/[^a-z0-9_-]/gi, '_'));
+        const fields = {};
+        new FormData(form).forEach(function (val, key) {
+          if (typeof val === 'string') fields[key] = val;
+        });
+        if (Object.keys(fields).length === 0) return;
+
+        const apiUrl = (window.EZ_CONTACT_API_URL) || 'https://tata.powerez.in/api/contact.php';
+        fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ formType: formType, fields: fields })
+        })
+          .then(function (res) {
+            return res.json().catch(function () { return {}; }).then(function (data) {
+              return { ok: res.ok, status: res.status, data: data };
+            });
+          })
+          .then(function (result) {
+            const msg = result.data && result.data.message ? result.data.message : (result.ok ? 'Submitted successfully.' : 'Submission failed.');
+            alert(msg);
+          })
+          .catch(function () {
+            alert('Network error while submitting enquiry.');
+          });
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    activateTabForms();
+    const tabRoot = document.querySelector('#tabs-0c9e2035e5');
+    if (!tabRoot) return;
+    tabRoot.addEventListener('click', function () {
+      setTimeout(activateTabForms, 100);
+    });
+  });
+})();
