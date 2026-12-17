@@ -191,4 +191,7 @@ await writeFile(
 
 const homepage = await stat(indexFile);
 if (homepage.size === 0) throw new Error("The GitHub Pages homepage output is empty.");
-console.log(`Prepared static GitHub Pages output at ${publicDir} for ${siteUrl}/`);
+
+  // Preserve standalone static ev-charger-enquiry-form so prerendering never overwrites it with a React 404 shell.
+  await cp(path.join(publicSourceDir, "ev-charger-enquiry-form"), path.join(publicDir, "ev-charger-enquiry-form"), { recursive: true, force: true });
+  console.log(`Prepared static GitHub Pages output at ${publicDir} for ${siteUrl}/`);
