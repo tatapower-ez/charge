@@ -2157,3 +2157,111 @@ body.page-not-found .cmp-experiencefragment--header .cmp-ctafloater {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* === Footer Premium Responsive Layout: Related Websites & Social Icons === */
+footer .footer-social-links,
+footer .social-media-links,
+footer .social-icons,
+footer ul:has(a[href*="facebook"]),
+footer ul:has(a[href*="instagram"]),
+footer ul:has(a[href*="linkedin"]),
+footer ul:has(a[href*="youtube"]),
+footer ul:has(a[href*="twitter"]),
+footer ul:has(a[href*="x.com"]) {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 16px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 14px auto !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+footer .footer-social-links li,
+footer .social-media-links li,
+footer .social-icons li,
+footer ul:has(a[href*="facebook"]) li {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+footer .footer-social-links a,
+footer .social-media-links a,
+footer .social-icons a,
+footer ul:has(a[href*="facebook"]) a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  transition: transform 0.2s ease, background-color 0.2s ease !important;
+}
+
+footer .footer-social-links a:hover,
+footer .social-media-links a:hover,
+footer .social-icons a:hover,
+footer ul:has(a[href*="facebook"]) a:hover {
+  transform: translateY(-2px) !important;
+  background: rgba(0, 155, 255, 0.22) !important;
+}
+
+footer .footer-social-links img,
+footer .social-media-links img,
+footer .social-icons img,
+footer ul:has(a[href*="facebook"]) img {
+  width: 20px !important;
+  height: 20px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+/* Related Websites row right above Social Media icons */
+footer .related-websites,
+footer .related-websites ul,
+footer [class*="related-website"],
+footer [class*="relatedWebsite"] {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 12px 20px !important;
+  width: 100% !important;
+  margin: 12px auto !important;
+  padding: 8px 12px !important;
+  text-align: center !important;
+  list-style: none !important;
+}
+
+footer .related-websites a,
+footer [class*="related-website"] a,
+footer [class*="relatedWebsite"] a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 6px 14px !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+  white-space: nowrap !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease !important;
+}
+
+footer .related-websites a:hover,
+footer [class*="related-website"] a:hover,
+footer [class*="relatedWebsite"] a:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
