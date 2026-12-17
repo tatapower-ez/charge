@@ -205,3 +205,59 @@
     });
   });
 })();
+
+/* Force Contact Us tab switching & reveal inputs for Solaroof, EZ Home, EZ Charge, Other Businesses */
+(function () {
+  function initForceContactTabs() {
+    var tabRoot = document.querySelector('#tabs-0c9e2035e5');
+    if (!tabRoot) return;
+
+    var tabs = Array.prototype.slice.call(tabRoot.querySelectorAll('.cmp-tabs__tab, [role="tab"]'));
+    var panels = Array.prototype.slice.call(tabRoot.querySelectorAll('.cmp-tabs__tabpanel, [role="tabpanel"]'));
+
+    function activateTab(targetTab) {
+      var targetId = targetTab.getAttribute('aria-controls');
+      var targetIndex = tabs.indexOf(targetTab);
+
+      tabs.forEach(function (t, i) {
+        var active = (t === targetTab);
+        t.classList.toggle('cmp-tabs__tab--active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        t.setAttribute('tabindex', active ? '0' : '-1');
+      });
+
+      panels.forEach(function (p, i) {
+        var active = targetId ? (p.id === targetId) : (i === targetIndex);
+        p.classList.toggle('cmp-tabs__tabpanel--active', active);
+        if (active) {
+          p.removeAttribute('hidden');
+          p.setAttribute('aria-hidden', 'false');
+          p.style.display = 'block';
+          p.style.visibility = 'visible';
+          p.style.opacity = '1';
+          p.querySelectorAll('form, input, select, textarea, button').forEach(function (el) {
+            el.removeAttribute('disabled');
+          });
+        } else {
+          p.setAttribute('hidden', 'hidden');
+          p.setAttribute('aria-hidden', 'true');
+          p.style.display = 'none';
+        }
+      });
+    }
+
+    tabs.forEach(function (tab) {
+      if (tab.dataset.ezTabSwitchBound === '1') return;
+      tab.dataset.ezTabSwitchBound = '1';
+      tab.addEventListener('click', function (e) {
+        activateTab(tab);
+      }, true);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initForceContactTabs);
+  } else {
+    initForceContactTabs();
+  }
+})();
